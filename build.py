@@ -362,7 +362,7 @@ def head(title, desc, extra="", pre="", og=None):
 }}
 </style>
 <script type="module" src="assets/js/entrance.js"></script>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>if(!matchMedia('(max-width: 767px)').matches){{document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)}}</script>
 {VT_HEAD}
 {extra}</head>
 '''
@@ -1007,7 +1007,7 @@ def cat3d_page():
       <ul class="cat3d__list">{items}</ul>
       <div class="cat3d__panel" data-cat3d-panel hidden aria-live="polite">
         <div class="cat3d__panel-head">
-          <img class="cat3d__photo" data-cat3d-photo alt="" width="96" height="96" hidden>
+          <img class="cat3d__photo" data-cat3d-photo src="{E(accs[0]["variantes"][0]["foto"])}" alt="" width="96" height="96" loading="lazy" hidden>
           <div><p class="cat3d__variant t-label" data-cat3d-variant></p>
           <h3 class="cat3d__name" data-cat3d-name></h3>
           <p class="cat3d__text" data-cat3d-text></p></div>

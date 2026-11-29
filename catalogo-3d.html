@@ -38,7 +38,7 @@
 }
 </style>
 <script type="module" src="assets/js/entrance.js"></script>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>if(!matchMedia('(max-width: 767px)').matches){document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)}</script>
 <script>(()=>{const n=window.navigation;if(!n||!('onpagereveal' in window))return;const l=document.createElement('link');l.rel='expect';l.href='#vt-parsed';l.setAttribute('blocking','render');document.head.append(l);const P=s=>s.replace(/\/index\.html$/,'/');const same=(a,b)=>{try{const x=new URL(a,location.href),y=new URL(b,location.href);return x.origin===y.origin&&P(x.pathname)===P(y.pathname)}catch(e){return false}};addEventListener('pagereveal',e=>{const vt=e.viewTransition,f=n.activation&&n.activation.from;if(vt){vt.ready.catch(()=>{});vt.updateCallbackDone.catch(()=>{});vt.finished.catch(()=>{})}if(!vt||!f||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let el=null;for(const a of document.querySelectorAll('a.card[href]'))if(same(a.href,f.url)){el=a.querySelector('.frame__img,img');break}el=el||document.querySelector('[data-gallery-main]');if(!el)return;const r=el.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>innerHeight)return;el.style.viewTransitionName='product-photo';document.documentElement.dataset.vtArrive='1';const c=()=>{el.style.viewTransitionName='';delete document.documentElement.dataset.vtArrive};vt.finished.then(c,c)})})()</script>
 </head>
 <body>
@@ -113,7 +113,7 @@
         <span class="cat3d__chip" data-cat3d-chip></span></button></li></ul>
       <div class="cat3d__panel" data-cat3d-panel hidden aria-live="polite">
         <div class="cat3d__panel-head">
-          <img class="cat3d__photo" data-cat3d-photo alt="" width="96" height="96" hidden>
+          <img class="cat3d__photo" data-cat3d-photo src="assets/img/web/sin-fondo/p/anillo-calefactor-ceramico-1.webp" alt="" width="96" height="96" loading="lazy" hidden>
           <div><p class="cat3d__variant t-label" data-cat3d-variant></p>
           <h3 class="cat3d__name" data-cat3d-name></h3>
           <p class="cat3d__text" data-cat3d-text></p></div>

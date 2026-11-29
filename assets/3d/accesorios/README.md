@@ -34,3 +34,11 @@ blender -b --python tools/3d/verify_models.py -- /tmp/systemplast-3d
 blender -b --python tools/3d/render_assembly.py -- /tmp/systemplast-3d
 ```
 Copiar los resultados a las rutas correspondientes solo después de verificar y regenerar el póster. No sustituir directamente la máquina ni los archivos de Tripo.
+
+## Compresión (29/11/2026)
+
+Todos los GLB publicados van comprimidos; `GLTFLoader` ya trae `MeshoptDecoder` en `catalogo3d.js` y `producto3d.js`.
+
+- Máquina y accesorios de montaje: `gltf-transform meshopt <in> <out> --level medium` (cuantización + Meshopt). Mismos nodos, nombres, `extras` (ruta del cable) y transformaciones de montaje; posiciones de los accesorios iguales al milímetro. Máquina 971 → 383 KB; accesorios 1,3 MB → 483 KB.
+- Tripo (visor individual): `gltf-transform optimize <in> <out> --compress meshopt --texture-compress webp --simplify false --texture-size 1024`. 4,5 MB → 1,2 MB. Las texturas pasan a WebP (`EXT_texture_webp`); si un navegador no lo admite, el visor muestra la foto.
+- Tras regenerar un modelo con Blender, volver a comprimirlo antes de publicarlo. `gltf-transform` se instala con `npm i @gltf-transform/cli` en una carpeta temporal (no es dependencia del sitio).

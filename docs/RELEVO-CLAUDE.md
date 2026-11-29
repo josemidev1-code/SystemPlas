@@ -12,7 +12,62 @@ Web: https://josemidev1-code.github.io/SystemPlas/
 - Visores individuales «Ver en 3D» en las fichas de anillo cerámico, cobre, mica, Serie MTC-B y en la categoría EOAT (el conjunto es un ejemplo de herramienta completa, no una pinza individual vendida). Los cuatro modelos texturizados multivista de Tripo se usan en las vistas individuales, sin forzar su encaje en la máquina. Carga del motor y GLB únicamente al pulsar; gira y acerca, cierre y restablecimiento; foto real si no hay WebGL. Mantener las fotografías y avisos de modelos ilustrativos.
 - Source of truth: `build.py`, `data/productos.json`, `data/accesorios3d.json`, `data/productos3d.json`; JS `assets/js/catalogo3d.js` / `producto3d.js`; CSS `assets/css/site.css`. No editar HTML generado como fuente única. Los modelos no son CAD certificados ni permiten inferir medidas reales.
 
-## Estado al 29/11/2026 (Claude)
+## Fase final de diseño, UX y rendimiento (29/11/2026, tarde)
+
+Plan aprobado por Josemi con los bloques A–E. Commits: `cbddfa7`, `a18f698`, `8b5eaab` y el de cierre.
+
+**Accesorios (A).** El catálogo existía, pero solo se llegaba a la máquina 3D desde una franja de `/productos`.
+- «Máquina 3D» está en el menú principal, y el desplegable de Productos enlaza al catálogo y a la máquina.
+- `/productos` lista los 36 productos por familia, con salto fijo y marcas «Vista 3D» / «En la máquina».
+- La portada y el catálogo llevan un bloque de la máquina con póster estático (sin Three.js).
+- Enlace en los dos sentidos:
+  - `catalogo-3d.html?acc=<id>&v=<variante>` selecciona y encuadra el accesorio, y la URL se actualiza al elegir.
+  - Las fichas tienen «Ver en la máquina» junto a «Ver en 3D», más un acceso al visor sobre la foto. `ficha.html#ver-3d` abre el visor.
+- El panel del accesorio funciona sin WebGL: foto real, nombre de ficha, presupuesto, ficha y vista aislada.
+- Puntos táctiles sobre la escena.
+- En móvil el 3D espera a «Explorar en 3D».
+- Vista del EOAT frontal (antes la tapaba el bastidor del molde).
+
+**Rendimiento (B).**
+- `build.py` genera `assets/css/bundle.css` (antes 6 hojas más Google Fonts, todas bloqueantes). IBM Plex se sirve desde el dominio y va precargada.
+- WebP: `tools/webp.py` (Node + `sharp`) crea las versiones y `build.py` las usa si existen. JSON-LD y og:image siguen en JPEG.
+- GLB con Meshopt y texturas WebP: 5,5 → 1,6 MB (ver `assets/3d/accesorios/README.md`).
+- Póster de la máquina con prioridad alta.
+- En móviles (<768 px) no hay animación de entrada: el contenido se pinta a la primera.
+
+**Identidad y SEO (D, E).**
+- Las seis cabeceras interiores negras pasan a la superficie clara.
+- og:image propia por ficha, categoría y máquina.
+- `ItemList` en el catálogo y las categorías.
+- Título de la máquina por búsqueda.
+- `alt` vacío en las miniaturas de tarjeta, porque el nombre ya está en el titular.
+
+**Medición** (Lighthouse 12, móvil simulado, servidor local con compresión como GitHub Pages; antes = `0585019`):
+
+| Página | Rendimiento | LCP | FCP | CLS | Peso |
+|---|---|---|---|---|---|
+| Portada | 86 → **94** | 3,9 → 2,9 s | 2,1 → 2,0 s | 0 | 2.326 → 1.490 KB |
+| Catálogo | 84 → **94** | 4,3 → 2,9 s | 1,9 → 1,7 s | 0 | 805 → 754 KB |
+| Máquina 3D | 87 → **95** | 3,9 → 2,9 s | 1,9 → 1,7 s | 0 | 1.496 → 459 KB |
+| Ficha (anillo) | 93 → **96** | 3,0 → 2,6 s | 1,9 → 1,7 s | 0 | 936 → 453 KB |
+| EOAT | 89 → **96** | 3,6 → 2,6 s | 1,9 → 1,7 s | 0 | 1.809 → 1.182 KB |
+
+- Accesibilidad, buenas prácticas y SEO: 100 en las cinco páginas.
+- Escritorio: entre 98 y 99.
+- La web pública antes de estos cambios daba 92 / 75 / 95 (portada, máquina, ficha).
+- **LCP todavía entre 2,6 y 2,9 s** en móvil simulado; el objetivo era 2,5 s o menos.
+- INP: sin datos de campo hasta que haya tráfico real (Search Console / CrUX).
+
+**Pendiente o no comprobado**
+- Safari y móvil real.
+- Lighthouse sobre la web pública tras publicar.
+- `inyectora-montaje-v2.glb` e `inyectora-poster.jpg` ya no se usan (no se descargan); se pueden borrar.
+- Avisos del detector de Impeccable que siguen abiertos:
+  - *cramped-padding* en bandas a todo el ancho con `.wrap` interior y en listas con separador: falsos positivos.
+  - *radial-halo* en `.panel` de `assets/ui/cards.css`, que no se pinta en ninguna página.
+  - No se han silenciado porque la herramienta solo permite ignorarlos en todo el sitio.
+
+## Estado al 29/11/2026, mañana (Claude)
 
 | Prioridad | Estado |
 |---|---|
@@ -77,6 +132,7 @@ Objetivo: asesorar sobre las gamas y guiar a la ficha o presupuesto; no chat gen
 
 ```bash
 python3 build.py
+NODE_PATH=<carpeta>/node_modules python3 tools/webp.py && python3 build.py   # solo si hay imágenes nuevas
 python3 -m unittest discover -s tests -q
 python3 -m http.server 8000
 ```
