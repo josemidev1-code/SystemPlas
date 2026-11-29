@@ -112,3 +112,38 @@ class SinAnimacion(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Seo(unittest.TestCase):
+    """SEO (relevo 29/11/2026): descripciones únicas y completas, datos estructurados válidos."""
+
+    def setUp(self):
+        import glob, json, re
+        self.glob, self.json, self.re = glob, json, re
+        os.chdir(ROOT)
+
+    def pages(self):
+        return [f for f in sorted(self.glob.glob("*.html")) if f != "404.html"]
+
+    def test_descripciones_unicas_y_sin_cortar(self):
+        seen = {}
+        for f in self.pages():
+            d = self.re.search(r'name="description" content="(.*?)"', page(f)).group(1)
+            self.assertLessEqual(len(d), 160, f)
+            self.assertRegex(d, r"[.…)]$", f"{f}: termina a mitad de frase: {d}")
+            self.assertNotIn(d, seen, f"{f} repite la descripción de {seen.get(d)}")
+            seen[d] = f
+
+    def test_titulos_unicos(self):
+        titles = [self.re.search(r"<title>(.*?)</title>", page(f)).group(1) for f in self.pages()]
+        self.assertEqual(len(titles), len(set(titles)))
+
+    def test_json_ld_valido_y_migas(self):
+        for f in self.pages():
+            html = page(f)
+            types = [self.json.loads(m.replace("<\\/", "</"))["@type"]
+                     for m in self.re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, self.re.S)]
+            if f != "index.html":
+                self.assertIn("BreadcrumbList", types, f)
+            self.assertNotIn("aggregateRating", html)
+            self.assertNotIn('"offers"', html)

@@ -24,8 +24,11 @@ DIR1, DIR2 = "Pol. Ind. Riodil, 1", "03110 Mutxamel, Alicante"
 LINKEDIN = "https://www.linkedin.com/company/system-plas/"
 MAIN_ACTION = "Pedir presupuesto"
 YEAR = 2026
-# Dirección pública de la web. Cuando systemplas.com apunte a GitHub Pages, cámbiala aquí (y crea el archivo CNAME).
-BASE_URL = "https://josemidev1-code.github.io/SystemPlas/"
+# Dirección pública de la web. Dominio final confirmado: systemplas.com. Mientras su DNS no apunte a GitHub Pages
+# se publica en la dirección de GitHub. Para cambiar: SITE_DOMAIN = "systemplas.com" y `python3 build.py`
+# (genera CNAME, canonicals, sitemap y Open Graph). Pasos de DNS en docs/DOMINIO.md.
+SITE_DOMAIN = None
+BASE_URL = f"https://{SITE_DOMAIN}/" if SITE_DOMAIN else "https://josemidev1-code.github.io/SystemPlas/"
 # Envío del formulario de contacto (FormSubmit, sin cuenta). El primer envío manda a MAIL un correo de activación.
 FORM_ENDPOINT = f"https://formsubmit.co/ajax/{MAIL}"
 FORM_ACTION = f"https://formsubmit.co/{MAIL}"
@@ -84,6 +87,7 @@ ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class
 # ---------------------------------------------------------------------------
 CATS = [
  {"slug": "hrs-controladores", "name": "HRS Controladores", "img": "hrs-1.png",
+  "seo": ('Controladores de canal caliente HRS | System Plast', 'Controladores de temperatura para canal caliente: monozona, multizona hasta 128 zonas, secuencia para valve gate y tarjetas compatibles. Asesoramiento técnico.'),
   "short": "Controladores de temperatura para canal caliente: monozona, multizona y sistemas inteligentes con algoritmo PID.",
   "hero": ("Catálogo de controladores HRS", "Control de temperatura de canal caliente con precisión PID"),
   "band": ("Especialistas en control de canal caliente", "Seleccione el controlador de temperatura de canal caliente según sus necesidades y requisitos de uso. Le asesoramos para elegir la serie adecuada y le enviamos recambios en 12-24 horas."),
@@ -96,6 +100,7 @@ CATS = [
             ("Tarjeta tipo MTC-B", "hrs-7.png", "tarjeta-tipo-mtc-b", "Interfaz universal compatible"),
             ("Controlador de secuencia SVGE-8", "hrs-8.png", "svge-8", "8 zonas para valve gates")]},
  {"slug": "resistencias-electricas", "name": "Resistencias eléctricas", "img": "res-2.png",
+  "seo": ('Resistencias eléctricas para inyectoras, a medida | System Plast', 'Resistencias de mica, aluminio, cobre, cerámicas e infrarrojos para husillos, boquillas y moldes de inyección. Fabricación a medida con sus datos.'),
   "short": "Resistencias de mica, aluminio, cobre, cerámicas y de infrarrojos para husillos, boquillas y moldes.",
   "hero": ("Catálogo de resistencias eléctricas", "Calefacción eficiente y a medida para máquinas de inyección"),
   "band": ("Resistencias fabricadas a su medida", "Indíquenos dimensiones, voltaje, potencia, perforaciones y tipo de conexión, y fabricamos la resistencia exacta que necesita su máquina."),
@@ -108,6 +113,7 @@ CATS = [
             ("Funda de aislamiento térmico", "res-7.png", "funda-de-aislamiento-para-el-ahorro-de-energia", "Menos pérdida de calor"),
             ("Anillo calefactor cerámico", "res-8.png", "anillo-calefactor-ceramico", "Alta temperatura y seguridad")]},
  {"slug": "eoat-accesorio-robotica", "name": "EOAT accesorio robótica", "img": "home-junto.png",
+  "seo": ('EOAT: pinzas, ventosas y garras para robots | System Plast', 'Componentes EOAT para robots de extracción: cambiadores rápidos, pinzas de bebedero, neumáticas y de aguja, ventosas de vacío y perfilería.'),
   "short": "Garras, pinzas, ventosas y perfilería para robots de extracción en inyección.",
   "hero": ("Catálogo EOAT · accesorios de robótica", "Garras y herramientas de final de brazo para robots de extracción"),
   "band": ("Especialistas en garras para robot", "Disponemos de una gran variedad de componentes, medidas y tamaños para combinar y construir la garra que mejor se adapte a cada pieza y a cada robot."),
@@ -122,6 +128,7 @@ CATS = [
             ("Corte neumático", "eoat-9.png", None, None),
             ("Sistema tubular", "eoat-10.png", None, None)]},
  {"slug": "estanterias-moldes", "name": "Estanterías moldes", "img": None,
+  "seo": ("Estanterías para moldes de inyección | System Plast", "Racks con cajones extraíbles, carros y accesorios para almacenar y mover moldes de inyección con seguridad. Pida presupuesto según el tamaño de sus moldes."),
   "short": "Racks, cajones extraíbles, carros y accesorios para almacenar y mover moldes con seguridad.",
   "hero": ("Catálogo de estanterías para moldes", "Almacenaje seguro y ordenado de sus moldes de inyección"),
   "band": ("Orden y seguridad en su almacén de moldes", "Diseñamos soluciones de almacenaje adaptadas al peso y tamaño de sus moldes, para ganar espacio y trabajar con total seguridad."),
@@ -233,6 +240,18 @@ LOCAL_BUSINESS = {
                 "addressRegion": "Alicante", "addressCountry": "ES"},
     "sameAs": [LINKEDIN],
 }
+
+
+def meta_desc(text, n=155):
+    """Descripción para buscadores: termina en frase o palabra completa, nunca a mitad de palabra."""
+    text = " ".join(str(text).split())
+    if len(text) <= n:
+        return text
+    cut = text[:n]
+    dot = cut.rfind(". ")
+    if dot >= 90:
+        return cut[:dot + 1]
+    return cut[:cut.rfind(" ")].rstrip(",;:·-") + "…"
 
 
 def ld(obj):
@@ -387,6 +406,13 @@ def page_head(title, lead, crumbs=(), video=False, photo=None):
         for label, href in crumbs:
             parts.append(f'<a href="{href}">{E(label)}</a>' if href else f'<span aria-current="page">{E(label)}</span>')
         trail = '<nav class="crumbs" aria-label="Migas de pan">' + '<span aria-hidden="true">/</span>'.join(parts) + '</nav>'
+        items = [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": BASE_URL}]
+        for n, (label, href) in enumerate(crumbs, 2):
+            it = {"@type": "ListItem", "position": n, "name": label}
+            if href:
+                it["item"] = page_url(href)
+            items.append(it)
+        trail += ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}).strip()
     if photo:
         # Cabecera con foto de fondo bajo el velo verde (catálogo: el robot de extracción, accesorios EOAT)
         src, alt = photo
@@ -700,8 +726,16 @@ for slug, f in FICHAS.items():
     if sections and sections[0]["h"] is None and sections[0]["items"] and sections[0]["items"][0]["t"] == "p":
         lead = sections[0]["items"][0]["v"]
         sections[0] = {"h": None, "items": sections[0]["items"][1:]}
+    own_lead = bool(lead)
     if not lead:
         lead = cat["short"]
+    tagline = next((d for n, i, sl, d in cat["items"] if sl == slug), "")
+    if own_lead:
+        desc = meta_desc(lead)
+    else:
+        desc = meta_desc(" ".join(x for x in [f"{f['title']}: {(f.get('subtitle') or cat['name']).rstrip('.').lower()}.",
+                                              f"{tagline.rstrip('.')}." if tagline else "",
+                                              "Presupuesto y asesoramiento técnico de System Plast."] if x))
     sections = [s for s in sections if s["items"]]
     blocks = "".join(render_section(s, n == 0, f["title"]) for n, s in enumerate(sections))
     custom = ""
@@ -741,10 +775,14 @@ for slug, f in FICHAS.items():
   <div class="prod-grid">{rel_html}</div>
 </div></section>
 '''
-    product_ld = ld({"@context": "https://schema.org", "@type": "Product", "name": f["title"], "description": lead[:300],
+    product_ld = ld({"@context": "https://schema.org", "@type": "Product", "name": f["title"], "description": meta_desc(lead, 300),
                      "image": [BASE_URL + img_src(i) for i in imgs[:5]], "category": cat["name"],
-                     "brand": {"@type": "Brand", "name": "System Plast"}, "url": page_url(f"{slug}.html")})
-    write(f"{slug}.html", inner(f"{f['title']} | {cat['name']} | System Plast" if len(f"{f['title']} | {cat['name']} | System Plast") <= 60 else f"{f['title']} | System Plast", (lead or cat["short"])[:155], "productos.html", body, extra=product_ld, pre=THREE_IMPORTMAP if view3d else "", scripts=PRODUCT3D_JS if view3d else ""))
+                     "brand": {"@type": "Brand", "name": "System Plast"}, "url": page_url(f"{slug}.html")}) + ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Inicio", "item": BASE_URL},
+        {"@type": "ListItem", "position": 2, "name": "Productos", "item": page_url("productos.html")},
+        {"@type": "ListItem", "position": 3, "name": cat["name"], "item": page_url(f"{cat['slug']}.html")},
+        {"@type": "ListItem", "position": 4, "name": f["title"]}]})
+    write(f"{slug}.html", inner(f"{f['title']} | {cat['name']} | System Plast" if len(f"{f['title']} | {cat['name']} | System Plast") <= 60 else f"{f['title']} | System Plast", desc, "productos.html", body, extra=product_ld, pre=THREE_IMPORTMAP if view3d else "", scripts=PRODUCT3D_JS if view3d else ""))
 
 # ---------------------------------------------------------------------------
 # Páginas de categoría
@@ -775,7 +813,7 @@ for c in CATS:
 '''
     body = page_head(t, s, [("Productos", "productos.html"), (c["name"], None)], video=True) + cat_tabs(c["slug"]) + category3d + photos + \
         f'<section class="pg-section"><div class="wrap"><h2 class="grid-h">{len(c["items"])} productos de {E(c["name"])}</h2>{grid}</div></section>\n' + band(bt, bx, "Pedir el catálogo completo", "contacto.html")
-    write(f"{c['slug']}.html", inner(f"{c['name']} | System Plast", c["short"], "productos.html", body, scripts=(REELS_JS + PRODUCT3D_JS) if category3d else "", pre=THREE_IMPORTMAP if category3d else ""))
+    write(f"{c['slug']}.html", inner(c["seo"][0], meta_desc(c["seo"][1]), "productos.html", body, scripts=(REELS_JS + PRODUCT3D_JS) if category3d else "", pre=THREE_IMPORTMAP if category3d else ""))
 
 # ---------------------------------------------------------------------------
 # Productos
@@ -953,6 +991,12 @@ skip = {"creditos.html"}
 urls = "".join(f"  <url><loc>{page_url(n)}</loc></url>\n" for n in sorted(set(PAGES), key=lambda n: (n != "index.html", n)) if n not in skip)
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as fh:
     fh.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+cname = os.path.join(OUT, "CNAME")
+if SITE_DOMAIN:
+    with open(cname, "w", encoding="utf-8") as fh:
+        fh.write(SITE_DOMAIN + "\n")
+elif os.path.exists(cname):
+    os.remove(cname)
 with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as fh:
     fh.write(f"User-agent: *\nDisallow: /assets/ui/_lab/\nDisallow: /assets/backgrounds/demo.html\nDisallow: /assets/backgrounds/check.html\n\nSitemap: {BASE_URL}sitemap.xml\n")
 
