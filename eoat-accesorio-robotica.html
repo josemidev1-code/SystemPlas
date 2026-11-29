@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EOAT accesorio robótica | System Plast</title>
 <meta name="description" content="Garras, pinzas, ventosas y perfilería para robots de extracción en inyección.">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three-0.170.0/build/three.module.min.js","three/addons/":"./assets/vendor/three-0.170.0/examples/jsm/"}}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="EOAT accesorio robótica | System Plast">
 <meta property="og:description" content="Garras, pinzas, ventosas y perfilería para robots de extracción en inyección.">
@@ -102,6 +103,26 @@
   <div class="decor-ruler" aria-hidden="true"></div>
 </header>
 <nav class="cat-tabs" aria-label="Categorías"><div class="wrap"><a href="hrs-controladores.html">HRS Controladores</a><a href="resistencias-electricas.html">Resistencias eléctricas</a><a href="eoat-accesorio-robotica.html" aria-current="page">EOAT accesorio robótica</a><a href="estanterias-moldes.html">Estanterías moldes</a></div></nav>
+<section class="pg-section"><div class="wrap"><div class="product3d" data-product3d data-model="assets/3d/productos/tripo-eoat-multivista.glb" data-direction="[0.8, 0.65, 2.5]">
+  <div class="product3d__intro">
+    <span class="product3d__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2 22 7v10l-10 5L2 17V7zM2 7l10 5 10-5M12 12v10"/></svg></span>
+    <div class="product3d__copy"><strong>Explore el accesorio</strong><span>Gire, acerque y observe sus detalles desde cualquier ángulo.</span></div>
+    <button class="btn btn--secondary product3d__open" type="button" data-product3d-open aria-haspopup="dialog">Ver en 3D <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+  </div>
+  <p class="product3d__inline-status t-small" role="status" data-product3d-inline hidden></p>
+  <dialog class="product3d__dialog" data-product3d-dialog aria-labelledby="product3d-title">
+    <div class="product3d__header">
+      <div><p class="t-label">Vista interactiva</p><h2 id="product3d-title">Ejemplo de conjunto EOAT</h2></div>
+      <button class="product3d__close" type="button" data-product3d-close aria-label="Cerrar visor 3D">×</button>
+    </div>
+    <div class="product3d__stage" data-product3d-stage aria-busy="false">
+      <img src="assets/img/web/sin-fondo/eoat-3.jpg" alt="Fotografía de referencia" loading="lazy" decoding="async" class="product3d__photo">
+      <p class="product3d__status" data-product3d-status role="status">Preparando el modelo…</p>
+    </div>
+    <div class="product3d__tools"><span>Arrastre para girar · Rueda o pellizco para acercar</span><button class="btn btn--secondary" data-product3d-reset type="button" disabled>Restablecer vista</button></div>
+    <p class="product3d__note t-small">Modelo 3D ilustrativo basado en imágenes de referencia; la forma, las dimensiones y los acabados pueden variar. Consulte la fotografía y la ficha del producto.</p>
+  </dialog>
+</div></div></section>
 <section class="pg-section est-photos reels-page"><div class="wrap">
   <h2 class="grid-h">Garras EOAT en acción</h2>
   <div class="reels" data-reels><figure class="reel"><video muted loop playsinline preload="none" poster="assets/video/eoat-3-poster.jpg" aria-label="Pinza neumática recogiendo una pieza"><source src="assets/video/eoat-3.mp4" type="video/mp4"></video><button class="reel__btn reel-pause" type="button" aria-label="Reproducir: Pinza neumática recogiendo una pieza" aria-pressed="true" data-reel-btn data-pause></button></figure><figure class="reel"><video muted loop playsinline preload="none" poster="assets/video/eoat-2-poster.jpg" aria-label="Garra con ventosas de vacío"><source src="assets/video/eoat-2.mp4" type="video/mp4"></video><button class="reel__btn reel-pause" type="button" aria-label="Reproducir: Garra con ventosas de vacío" aria-pressed="true" data-reel-btn data-pause></button></figure><figure class="reel"><video muted loop playsinline preload="none" poster="assets/video/eoat-5-poster.jpg" aria-label="Utillaje con muelles y ventosas"><source src="assets/video/eoat-5.mp4" type="video/mp4"></video><button class="reel__btn reel-pause" type="button" aria-label="Reproducir: Utillaje con muelles y ventosas" aria-pressed="true" data-reel-btn data-pause></button></figure><figure class="reel"><video muted loop playsinline preload="none" poster="assets/video/eoat-4-poster.jpg" aria-label="Utillaje con cableado neumático"><source src="assets/video/eoat-4.mp4" type="video/mp4"></video><button class="reel__btn reel-pause" type="button" aria-label="Reproducir: Utillaje con cableado neumático" aria-pressed="true" data-reel-btn data-pause></button></figure><figure class="reel"><video muted loop playsinline preload="none" poster="assets/video/eoat-1-poster.jpg" aria-label="Robot de extracción en movimiento"><source src="assets/video/eoat-1.mp4" type="video/mp4"></video><button class="reel__btn reel-pause" type="button" aria-label="Reproducir: Robot de extracción en movimiento" aria-pressed="true" data-reel-btn data-pause></button></figure></div>
@@ -152,5 +173,6 @@
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/js/site.js"></script>
 <script type="module" src="assets/js/reels.js"></script>
+<script type="module" src="assets/js/producto3d.js"></script>
 </body>
 </html>

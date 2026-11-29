@@ -1,11 +1,8 @@
-// Catálogo 3D: inyectora genérica (CC0) como escenario y accesorios System Plast montados en sus nodos.
+// Catálogo 3D: inyectora genérica modelada para SystemPlast como escenario y accesorios System Plast montados en sus nodos.
 // Datos: <script type="application/json" id="cat3d-data"> generado por build.py desde data/accesorios3d.json.
 // Si falta el GLB de un accesorio se dibuja un volumen translúcido en su lugar ("modelo en preparación").
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+// El póster y la lista de fichas no requieren cargar el motor 3D.
+let THREE, GLTFLoader, OrbitControls, RoomEnvironment, MeshoptDecoder, ACCENT;
 
 const root = document.querySelector('[data-cat3d]');
 const data = JSON.parse(document.getElementById('cat3d-data').textContent);
@@ -30,7 +27,6 @@ let quality = choice === 'auto' ? (navigator.connection?.saveData || memory <= 2
 root.dataset.cat3dQuality = quality;
 const api = window.__cat3d = { ready: false, error: null, selected: null, accesorios: {}, contexts: 0 };
 
-const ACCENT = new THREE.Color(getComputedStyle(root).getPropertyValue('--p-accent').trim() || '#037c75');
 const css = n => getComputedStyle(stage).getPropertyValue(n).trim();
 
 function webglOk() {
@@ -46,9 +42,21 @@ if (quality === 'static' || !webglOk()) {
   root.dataset.cat3dState = 'fallback';
   setStatus('Vista estática: consulte las fichas de los accesorios o seleccione una calidad 3D.', 'warn');
 } else {
-  if (!('IntersectionObserver' in window)) init().catch(fail);
-  else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); init().catch(fail); } }, { rootMargin: '300px' });
+  if (!('IntersectionObserver' in window)) start().catch(fail);
+  else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start().catch(fail); } }, { rootMargin: '300px' });
   io.observe(stage); }
+}
+
+async function start() {
+  root.dataset.cat3dState = 'loading';
+  setStatus('Cargando la máquina…');
+  [THREE, { GLTFLoader }, { OrbitControls }, { RoomEnvironment }, { MeshoptDecoder }] = await Promise.all([
+    import('three'), import('three/addons/loaders/GLTFLoader.js'),
+    import('three/addons/controls/OrbitControls.js'), import('three/addons/environments/RoomEnvironment.js'),
+    import('three/addons/libs/meshopt_decoder.module.js'),
+  ]);
+  ACCENT = new THREE.Color(getComputedStyle(root).getPropertyValue('--p-accent').trim() || '#037c75');
+  await init();
 }
 
 function fail(e) {
@@ -81,7 +89,7 @@ async function init() {
   const scene = new THREE.Scene();
   const bg = new THREE.Color(css('--cat3d-bg') || '#e5e7e7');
   scene.background = bg;
-  if (quality === 'high') { const pmrem = new THREE.PMREMGenerator(renderer); const room = new RoomEnvironment(); scene.environment = pmrem.fromScene(room, 0.04).texture; room.dispose(); pmrem.dispose(); }
+  { const pmrem = new THREE.PMREMGenerator(renderer); const room = new RoomEnvironment(); scene.environment = pmrem.fromScene(room, 0.04).texture; room.dispose(); pmrem.dispose(); }
 
   const sun = new THREE.DirectionalLight(0xffffff, 1.5);
   sun.position.set(2.5, 6, 3.5);
@@ -96,7 +104,7 @@ async function init() {
 
   const camera = new THREE.PerspectiveCamera(34, 1, 0.05, 60);
   const controls = new OrbitControls(camera, canvas);
-  Object.assign(controls, { enableDamping: !reduced, dampingFactor: 0.08, minDistance: 0.6, maxDistance: 9, maxPolarAngle: Math.PI * 0.49, screenSpacePanning: true });
+  Object.assign(controls, { enableDamping: !reduced, dampingFactor: 0.08, minDistance: 0.48, maxDistance: 15, maxPolarAngle: Math.PI * 0.49, screenSpacePanning: true });
 
   // ---- render bajo demanda -------------------------------------------------------------------------
   let needs = true, raf = 0, lastFrame = 0, slowFrames = 0;
@@ -166,7 +174,7 @@ async function init() {
     }
   });
   scene.add(machine);
-  scene.add(robotScenery(machine));
+  // El robot, carro y cable están incluidos en la nueva máquina GLB.
   resize();
   goTo('general', true);
 
@@ -204,7 +212,7 @@ async function init() {
     for (const h of g.holders) {
       h.clear();
       const obj = model ? model.clone(true) : placeholder(acc);
-      obj.traverse(o => { if (o.isMesh) { o.castShadow = renderer.shadowMap.enabled && !g.placeholder; o.material = o.material.clone(); } });
+      obj.traverse(o => { if (o.isMesh) { o.castShadow = renderer.shadowMap.enabled && !g.placeholder; o.receiveShadow = renderer.shadowMap.enabled && !g.placeholder; o.material = o.material.clone(); if (o.material.emissive) { o.userData.originalEmissive = o.material.emissive.clone(); o.userData.originalEmissiveIntensity = o.material.emissiveIntensity; } } });
       h.add(obj);
     }
     const estado = model ? (variant.validado ? 'glb' : 'aproximacion') : variant.disponible ? 'sin-validar' : 'pendiente';
@@ -250,7 +258,7 @@ async function init() {
     for (const o of [...g.holders, ...g.extras]) o.traverse(m => {
       if (!m.isMesh || !m.material) return;
       const mat = m.material;
-      if (mat.emissive) { mat.emissive.copy(ACCENT); mat.emissiveIntensity = [0, 0.18, 0.35][level]; }
+      if (mat.emissive) { if (level) { mat.emissive.copy(ACCENT); mat.emissiveIntensity = [0, 0.18, 0.28][level]; } else { mat.emissive.copy(m.userData.originalEmissive || new THREE.Color(0)); mat.emissiveIntensity = m.userData.originalEmissiveIntensity || 0; } }
       if (m.parent && m.parent.userData.placeholder && mat.opacity !== undefined && mat.transparent && !m.isLineSegments) mat.opacity = [0.32, 0.45, 0.6][level];
     });
   }

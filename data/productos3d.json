@@ -1,0 +1,56 @@
+{
+  "anillo-calefactor-ceramico": {
+    "glb": "assets/3d/productos/tripo-resistencia-cilindro-multivista.glb",
+    "nombre": "Anillo calefactor cerámico",
+    "direccion": [
+      1.2,
+      1,
+      2.4
+    ],
+    "origen": "Tripo AI multivista",
+    "foto_ref": "p/anillo-calefactor-ceramico-3.png"
+  },
+  "resistencia-en-cobre-puro": {
+    "glb": "assets/3d/productos/tripo-resistencia-boquilla-multivista.glb",
+    "nombre": "Resistencia en cobre puro",
+    "direccion": [
+      1.2,
+      1.2,
+      2.4
+    ],
+    "origen": "Tripo AI multivista",
+    "foto_ref": "p/resistencia-en-cobre-puro-2.png"
+  },
+  "serie-mtc-b": {
+    "glb": "assets/3d/productos/tripo-hrs-multivista.glb",
+    "nombre": "Controlador HRS · Serie MTC-B",
+    "direccion": [
+      1.25,
+      0.9,
+      2.5
+    ],
+    "origen": "Tripo AI multivista",
+    "foto_ref": "p/serie-mtc-b-2.png"
+  },
+  "eoat-accesorio-robotica": {
+    "glb": "assets/3d/productos/tripo-eoat-multivista.glb",
+    "nombre": "Ejemplo de conjunto EOAT",
+    "direccion": [
+      0.8,
+      0.65,
+      2.5
+    ],
+    "origen": "Tripo AI multivista",
+    "foto_ref": "eoat-3.png"
+  },
+  "resistencia-en-acero-inoxidable-de-mica": {
+    "glb": "assets/3d/accesorios/acc-resistencia-cilindro-mica.glb",
+    "nombre": "Resistencia de mica en acero inoxidable",
+    "direccion": [
+      2.5,
+      1,
+      1.4
+    ],
+    "origen": "Modelo geométrico"
+  }
+}

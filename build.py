@@ -12,6 +12,10 @@ from urllib.parse import quote
 OUT = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
 FICHAS = json.load(open(os.path.join(OUT, "data", "productos.json"), encoding="utf-8"))
+PRODUCT3D = json.load(open(os.path.join(OUT, "data", "productos3d.json"), encoding="utf-8"))
+VENDOR_THREE = "assets/vendor/three-0.170.0"
+THREE_IMPORTMAP = f'<script type="importmap">{{"imports":{{"three":"./{VENDOR_THREE}/build/three.module.min.js","three/addons/":"./{VENDOR_THREE}/examples/jsm/"}}}}</script>\n'
+PRODUCT3D_JS = '<script type="module" src="assets/js/producto3d.js"></script>\n'
 
 TEL = "+34627967729"
 TEL_TXT = "(+34) 627 96 77 29"
@@ -647,6 +651,39 @@ def render_section(sec, first, title=""):
     return f'<section class="pdp-block"><h3>{E(h)}</h3>{body}</section>'
 
 
+def product3d_widget(slug, photo):
+    """Visor individual: conserva la foto real y solo descarga el GLB al pulsar el botón."""
+    if slug not in PRODUCT3D:
+        return ""
+    model = PRODUCT3D[slug]
+    if not os.path.isfile(os.path.join(OUT, model["glb"])):
+        return ""
+    title = E(model["nombre"])
+    model_path = E(model["glb"], quote=True)
+    direction = E(json.dumps(model["direccion"]), quote=True)
+    photo = E(img_src(model["foto_ref"]) if model.get("foto_ref") else photo, quote=True)
+    return f'''<div class="product3d" data-product3d data-model="{model_path}" data-direction="{direction}">
+  <div class="product3d__intro">
+    <span class="product3d__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2 22 7v10l-10 5L2 17V7zM2 7l10 5 10-5M12 12v10"/></svg></span>
+    <div class="product3d__copy"><strong>Explore el accesorio</strong><span>Gire, acerque y observe sus detalles desde cualquier ángulo.</span></div>
+    <button class="btn btn--secondary product3d__open" type="button" data-product3d-open aria-haspopup="dialog">Ver en 3D {ARROW}</button>
+  </div>
+  <p class="product3d__inline-status t-small" role="status" data-product3d-inline hidden></p>
+  <dialog class="product3d__dialog" data-product3d-dialog aria-labelledby="product3d-title">
+    <div class="product3d__header">
+      <div><p class="t-label">Vista interactiva</p><h2 id="product3d-title">{title}</h2></div>
+      <button class="product3d__close" type="button" data-product3d-close aria-label="Cerrar visor 3D">×</button>
+    </div>
+    <div class="product3d__stage" data-product3d-stage aria-busy="false">
+      <img src="{photo}" alt="Fotografía de referencia" loading="lazy" decoding="async" class="product3d__photo">
+      <p class="product3d__status" data-product3d-status role="status">Preparando el modelo…</p>
+    </div>
+    <div class="product3d__tools"><span>Arrastre para girar · Rueda o pellizco para acercar</span><button class="btn btn--secondary" data-product3d-reset type="button" disabled>Restablecer vista</button></div>
+    <p class="product3d__note t-small">Modelo 3D ilustrativo basado en imágenes de referencia; la forma, las dimensiones y los acabados pueden variar. Consulte la fotografía y la ficha del producto.</p>
+  </dialog>
+</div>'''
+
+
 for slug, f in FICHAS.items():
     cat = CAT_BY_PRODUCT.get(slug)
     if not cat:
@@ -676,6 +713,7 @@ for slug, f in FICHAS.items():
     feats = f'<h2 class="pdp-body-h">Características {E(de(f["title"]))}</h2>\n  <div class="pdp-body">{blocks}</div>' if blocks else ""
     wa_text = quote(f"Hola, me interesa {f['title']} (System Plast). ¿Me pueden dar más información?")
     sub = f'<p class="pdp-sub">{E(f["subtitle"])}</p>' if f["subtitle"] else ""
+    view3d = product3d_widget(slug, img_src(main_img))
     body = f'''<section class="pdp" data-enter><div class="wrap">
   <nav class="crumbs crumbs--light" aria-label="Migas de pan"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><a href="productos.html">Productos</a><span aria-hidden="true">/</span><a href="{cat['slug']}.html">{E(cat['name'])}</a></nav>
   <div class="pdp-top">
@@ -694,7 +732,7 @@ for slug, f in FICHAS.items():
         <li><span class="rows__name">Envíos</span><span class="rows__value">A todo el mundo</span></li>
       </ul>
     </div>
-    <div class="gallery"><div class="gallery-main"><img data-gallery-main src="{img_src(main_img)}" width="700" height="700" alt="{E(f['title'])}"></div>{thumbs}</div>
+    <div class="gallery"><div class="gallery-main"><img data-gallery-main src="{img_src(main_img)}" width="700" height="700" alt="{E(f['title'])}"></div>{thumbs}{view3d}</div>
   </div>
   {feats}
 </div></section>
@@ -706,7 +744,7 @@ for slug, f in FICHAS.items():
     product_ld = ld({"@context": "https://schema.org", "@type": "Product", "name": f["title"], "description": lead[:300],
                      "image": [BASE_URL + img_src(i) for i in imgs[:5]], "category": cat["name"],
                      "brand": {"@type": "Brand", "name": "System Plast"}, "url": page_url(f"{slug}.html")})
-    write(f"{slug}.html", inner(f"{f['title']} | {cat['name']} | System Plast" if len(f"{f['title']} | {cat['name']} | System Plast") <= 60 else f"{f['title']} | System Plast", (lead or cat["short"])[:155], "productos.html", body, extra=product_ld))
+    write(f"{slug}.html", inner(f"{f['title']} | {cat['name']} | System Plast" if len(f"{f['title']} | {cat['name']} | System Plast") <= 60 else f"{f['title']} | System Plast", (lead or cat["short"])[:155], "productos.html", body, extra=product_ld, pre=THREE_IMPORTMAP if view3d else "", scripts=PRODUCT3D_JS if view3d else ""))
 
 # ---------------------------------------------------------------------------
 # Páginas de categoría
@@ -721,7 +759,9 @@ for c in CATS:
         grid = '<div class="text-grid">' + "".join(
             f'<a class="text-card" href="{contact_url(n, c["name"])}"><h3>{E(n)}</h3><p>{E(d)}</p><span class="link">Pedir información</span></a>' for n, i, sl, d in c["items"]) + "</div>"
     photos = ""
+    category3d = ""
     if c["slug"] == "eoat-accesorio-robotica":
+        category3d = '<section class="pg-section"><div class="wrap">' + product3d_widget(c["slug"], "assets/img/eoat-garra-2-700.jpg") + '</div></section>\n'
         photos = f'''<section class="pg-section est-photos reels-page"><div class="wrap">
   <h2 class="grid-h">Garras EOAT en acción</h2>
   {reels_html()}
@@ -733,9 +773,9 @@ for c in CATS:
   <figure class="est-ph"><img src="assets/img/est-moldes.jpg" srcset="assets/img/est-moldes-640.jpg 640w, assets/img/est-moldes.jpg 1280w" sizes="(max-width: 767px) 100vw, 50vw" width="1280" height="960" alt="Estantería para moldes cargada con moldes en sus tres niveles" loading="lazy" decoding="async"></figure>
 </div></section>
 '''
-    body = page_head(t, s, [("Productos", "productos.html"), (c["name"], None)], video=True) + cat_tabs(c["slug"]) + photos + \
+    body = page_head(t, s, [("Productos", "productos.html"), (c["name"], None)], video=True) + cat_tabs(c["slug"]) + category3d + photos + \
         f'<section class="pg-section"><div class="wrap"><h2 class="grid-h">{len(c["items"])} productos de {E(c["name"])}</h2>{grid}</div></section>\n' + band(bt, bx, "Pedir el catálogo completo", "contacto.html")
-    write(f"{c['slug']}.html", inner(f"{c['name']} | System Plast", c["short"], "productos.html", body, scripts=REELS_JS if c["slug"] == "eoat-accesorio-robotica" else ""))
+    write(f"{c['slug']}.html", inner(f"{c['name']} | System Plast", c["short"], "productos.html", body, scripts=(REELS_JS + PRODUCT3D_JS) if category3d else "", pre=THREE_IMPORTMAP if category3d else ""))
 
 # ---------------------------------------------------------------------------
 # Productos
@@ -748,11 +788,10 @@ body = page_head("Accesorios EOAT para su robot de extracción", "Garras, ventos
 write("productos.html", inner("Productos | System Plast", "Catálogo System Plast: controladores HRS de canal caliente, resistencias eléctricas, EOAT para robótica y estanterías para moldes.", "productos.html", body))
 
 # ---------------------------------------------------------------------------
-# Accesorios en 3D: la inyectora genérica (CC0) como escenario y los accesorios montados en ella
+# Accesorios en 3D: la inyectora genérica modelada para el proyecto como escenario y los accesorios montados en ella
 # ---------------------------------------------------------------------------
 CAT3D = json.load(open(os.path.join(OUT, "data", "accesorios3d.json"), encoding="utf-8"))
 CAT_BY_SLUG = {c["slug"]: c for c in CATS}
-VENDOR_THREE = "assets/vendor/three-0.170.0"
 
 
 def cat3d_variant(v):
@@ -784,8 +823,7 @@ def cat3d_page():
     fallback_links = "".join(f'<li><a href="{E(a["variantes"][0]["url"])}">{E(a["nombre"])}</a></li>' for a in accs)
     poster = CAT3D["maquina"]["poster"]
     data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    pre = f'''<script type="importmap">{{"imports":{{"three":"./{VENDOR_THREE}/build/three.module.min.js","three/addons/":"./{VENDOR_THREE}/examples/jsm/"}}}}</script>
-'''
+    pre = THREE_IMPORTMAP
     body = page_head("Accesorios montados en una inyectora", "Vea dónde va cada accesorio System Plast: resistencias de cilindro y boquilla, EOAT para el robot y controlador de canal caliente.", [("Productos", "productos.html"), ("Accesorios en 3D", None)]) + f'''<section class="pg-section cat3d-section"><div class="wrap">
   <div class="cat3d" data-cat3d data-cat3d-state="idle">
     <div class="cat3d__stage" data-cat3d-stage>

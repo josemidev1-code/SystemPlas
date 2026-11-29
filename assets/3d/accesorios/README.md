@@ -1,35 +1,36 @@
 # Accesorios 3D
 
-GLB de cada accesorio, uno por variante. Las rutas están en `data/accesorios3d.json`.
+Hay dos conjuntos de modelos independientes, a propósito:
 
-| Archivo | Nodo de montaje | Caja (X × Y × Z, m) |
-|---|---|---|
-| `acc-resistencia-cilindro.glb` | `MONTAJE_CILINDRO_Z1…Z4` | 0,14 × 0,23 × 0,23 (anillo, eje X, Ø int 0,18) |
-| `acc-resistencia-cilindro-mica.glb` | `MONTAJE_CILINDRO_Z1…Z4` | igual que la anterior |
-| `acc-resistencia-boquilla.glb` | `MONTAJE_BOQUILLA` | 0,085 × 0,11 × 0,11 (anillo, eje X, Ø int 0,07) |
-| `acc-eoat.glb` | `MONTAJE_EOAT` | 0,26 × 0,40 × 0,50, cara de agarre hacia −X |
-| `acc-hrs.glb` | `MONTAJE_HRS` (+0,8 m sobre el carro) | 0,45 × 0,30 × 0,25, frente hacia +Z, origen en la base |
+1. **Montaje de la máquina** — `data/accesorios3d.json`. Modelos originales geométricos, ya orientados y dimensionados para la escena. El robot, molde, carro y cable están incorporados en la máquina `inyectora-systemplast-v3.glb`.
+2. **Visor de producto** — `data/productos3d.json`. Candidatos visuales multivista de Tripo AI en `assets/3d/productos/`, más la mica geométrica. El usuario activa el visor; no se solicitan estos GLB de forma automática. Los modelos de Tripo NO tienen escala/origen de montaje validado.
 
-La página monta un GLB que exista y tenga `"validado": true` o `"aproximacion": true` en `data/accesorios3d.json`. En los demás casos dibuja un volumen translúcido: el archivo falta o no se ha validado todavía. La página no escala, no gira y no centra los modelos.
+| Archivo de montaje | Nodo | Reserva X × Y × Z (m) | Triángulos |
+|---|---|---|---:|
+| acc-resistencia-cilindro.glb | MONTAJE_CILINDRO_Z1…Z4 | 0,145 × 0,32 × 0,32 | 4.240 |
+| acc-resistencia-cilindro-mica.glb | mismos nodos | misma reserva | 2.372 |
+| acc-resistencia-boquilla.glb | MONTAJE_BOQUILLA | 0,085 × 0,14 × 0,14 | 856 |
+| acc-eoat.glb | MONTAJE_EOAT | 0,26 × 0,40 × 0,52 | 4.572 |
+| acc-hrs.glb | MONTAJE_HRS | 0,51 × 0,305 × 0,33 | 12.640 |
 
-**Validación de cada GLB, antes de marcarlo como validado y sobre el modelo real:**
-1. **Eje del agujero.** Se identifica sobre la geometría: el eje común de las caras interiores cilíndricas. No basta con tomar la dimensión menor de la caja, porque una banda con caja de bornes, bridas o cable puede ser más ancha que alta.
-2. **Paso interior real.** Se mide la distancia radial mínima de los vértices al eje en todo el ancho de la banda. Tiene que dejar libre el Ø del cilindro (0,18 m) o de la boquilla (0,07 m) con holgura. Escalar por el diámetro exterior no garantiza el interior.
-3. **Escala, orientación y origen.** Se aplican en el archivo:
-   - Anillos: eje del agujero en +X y origen en su centro.
-   - HRS: frente hacia +Z y origen en el centro de la base.
-   - EOAT: cara de agarre hacia −X.
-4. **Envolvente total dentro de la reserva.** Se mide la distancia radial máxima al eje del cuerpo junto con los bornes, las orejetas y la salida de cable. Ese valor no cambia al girar la pieza sobre su eje. Debe caber en el Ø exterior reservado sin deformar ni cambiar la escala; si no cabe, el modelo no se valida. El diámetro del cuerpo y la envolvente total se documentan por separado.
-5. **Colisiones.** Se comprueba a nivel de triángulos contra las mallas de la máquina y contra los demás accesorios montados, en cada nodo. Las cuatro zonas del cilindro se comprueban una a una.
-6. **Peso.** Como máximo 1,5 MB, con texturas de 1024 px como máximo y sin extensiones que la página no carga.
+Máquina v3: 19.792 triángulos, 994.528 bytes. Cable del HRS recogido junto al carro, canaleta baja y pasacables. La escena habitual con las cuatro zonas de cerámica suma 54.820 triángulos, sin texturas externas. La verificación BVH registra cero intersecciones máquina/accesorio en los 11 montajes/variantes. Informe y fuentes: `tools/3d/`.
 
-Los candidatos se muestran con avisos visibles y nunca se marcan como validados. La geometría definitiva 1:1 requiere planos y revisión de encajes.
+Los anillos de montaje tienen eje X y origen centrado, HRS frente +Z y origen en base, EOAT agarre −X. La web monta en los nodos sin escala heurística. Los agujeros pasantes tienen 181,86 mm (cerámica), 181,83 mm (mica), 71,93 mm (boquilla) en la geometría ilustrativa. Las cajas son reservas de escena, no cotas de fabricante. `aproximacion:true` indica modelo visual disponible y `validado:false` indica que no está certificado.
 
-| Modelo | Triángulos | Bytes |
-|---|---:|---:|
-| Cilindro | 18264 | 895028 |
-| Boquilla | 18660 | 541680 |
-| EOAT | 9120 | 467200 |
-| HRS | 18544 | 626880 |
+| Archivo individual Tripo | Triángulos | Texturas PBR |
+|---|---:|---|
+| tripo-resistencia-cilindro-multivista.glb | 18.884 | 1024 px |
+| tripo-resistencia-boquilla-multivista.glb | 19.242 | 1024 px |
+| tripo-eoat-multivista.glb | 18.070 | 1024 px |
+| tripo-hrs-multivista.glb | 18.644 | 1024 px |
 
-La variante de mica queda pendiente.
+Los cuatro fueron generados a partir de cuatro vistas recreadas de fotos de productos del catálogo, con GLB 2.0, mapas base color, normal y metal/roughness. La foto real sigue siendo la referencia. Representaciones ilustrativas; revisar medidas y caras ocultas con fabricante antes de cualquier afirmación técnica. No usar los candidatos de Tripo en montaje sin comprobar eje, paso, envolvente, escala/origen y colisiones.
+
+Para reconstruir los modelos, usar Blender 4.3 desde la raíz del repo, con una carpeta temporal:
+```bash
+mkdir -p /tmp/systemplast-3d/output
+blender -b --python tools/3d/build_models.py -- /tmp/systemplast-3d/output
+blender -b --python tools/3d/verify_models.py -- /tmp/systemplast-3d
+blender -b --python tools/3d/render_assembly.py -- /tmp/systemplast-3d
+```
+Copiar los resultados a las rutas correspondientes solo después de verificar y regenerar el póster. No sustituir directamente la máquina ni los archivos de Tripo.

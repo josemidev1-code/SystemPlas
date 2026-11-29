@@ -1,68 +1,68 @@
 {
   "maquina": {
-    "glb": "assets/3d/inyectora-montaje-v2.glb",
-    "poster": "assets/3d/inyectora-poster.jpg",
-    "licencia": "Inyectora 150 t de Innerscene (CC0 1.0), modificada con boquilla y puntos de montaje"
+    "glb": "assets/3d/inyectora-systemplast-v3.glb",
+    "poster": "assets/3d/inyectora-systemplast-v3.jpg",
+    "licencia": "Modelo original procedimental para SystemPlast; diseño ilustrativo genérico, sin marca o CAD del fabricante."
   },
   "vistas": {
     "general": {
       "pos": [
-        3.7,
-        2.75,
-        4.3
+        4.1,
+        3.0,
+        6.8
       ],
       "target": [
-        -0.05,
-        0.85,
-        -0.1
+        -0.08,
+        1.02,
+        0.16
       ]
     },
     "cilindro": {
       "pos": [
-        0.95,
-        1.65,
-        1.75
+        1.25,
+        1.95,
+        2.25
       ],
       "target": [
-        0.55,
-        1.05,
-        0
+        0.46,
+        1.18,
+        0.0
       ]
     },
     "boquilla": {
       "pos": [
-        0.32,
-        1.32,
-        0.85
+        0.22,
+        1.53,
+        1.19
       ],
       "target": [
-        -0.07,
-        1.05,
-        0
+        -0.23,
+        1.19,
+        0.0
       ]
     },
     "eoat": {
       "pos": [
-        -0.15,
-        2.55,
-        1.5
+        -0.36,
+        1.92,
+        1.68
       ],
       "target": [
-        -0.62,
-        1.15,
-        -0.05
+        -0.92,
+        1.29,
+        0.0
       ]
     },
     "hrs": {
       "pos": [
-        1.85,
-        1.75,
-        -2.75
+        -0.8,
+        1.55,
+        2.43
       ],
       "target": [
-        0.15,
-        0.85,
-        -0.85
+        -1.78,
+        0.98,
+        1.07
       ]
     }
   },
@@ -80,9 +80,9 @@
       "ajuste": {
         "tipo": "anillo",
         "caja": [
-          0.14,
-          0.23,
-          0.23
+          0.145,
+          0.32,
+          0.32
         ],
         "diametro_int": 0.18,
         "apoyo": "centro"
@@ -95,14 +95,16 @@
           "ficha": "anillo-calefactor-ceramico",
           "validado": false,
           "aproximacion": true,
-          "aviso": "Paso interior comprobado en el candidato; ancho 229 mm y diámetro exterior aproximado 278 mm, superiores a la reserva prevista."
+          "aviso": "Representación basada en catálogo. Paso interior de diseño 182 mm; terminales y cierres visibles. Medidas de fabricante pendientes."
         },
         {
           "id": "mica",
           "nombre": "Banda de mica",
           "glb": "assets/3d/accesorios/acc-resistencia-cilindro-mica.glb",
           "ficha": "resistencia-en-acero-inoxidable-de-mica",
-          "validado": false
+          "validado": false,
+          "aproximacion": true,
+          "aviso": "Representación basada en catálogo. Paso interior de diseño 182 mm; conexión compacta sin cable largo."
         }
       ]
     },
@@ -117,8 +119,8 @@
         "tipo": "anillo",
         "caja": [
           0.085,
-          0.11,
-          0.11
+          0.14,
+          0.14
         ],
         "diametro_int": 0.07,
         "apoyo": "centro"
@@ -131,7 +133,7 @@
           "ficha": "resistencia-en-cobre-puro",
           "validado": false,
           "aproximacion": true,
-          "aviso": "Envolvente de terminales superior a la reserva prevista; encaje no certificado."
+          "aviso": "Representación basada en catálogo. Paso interior de diseño 72 mm; conexión compacta sin cable largo."
         }
       ]
     },
@@ -147,7 +149,7 @@
         "caja": [
           0.26,
           0.4,
-          0.5
+          0.52
         ],
         "apoyo": "centro"
       },
@@ -159,7 +161,7 @@
           "categoria": "eoat-accesorio-robotica",
           "validado": false,
           "aproximacion": true,
-          "aviso": "Modelado desde una foto de catálogo; caras ocultas y unión al robot son hipótesis."
+          "aviso": "Armazón, ventosas y pinzas inspirados en la foto del catálogo. La cara oculta no está documentada."
         }
       ]
     },
@@ -173,21 +175,12 @@
       "ajuste": {
         "tipo": "caja",
         "caja": [
-          0.45,
-          0.3,
-          0.25
+          0.51,
+          0.305,
+          0.33
         ],
-        "apoyo": "base",
-        "desplazamiento": [
-          0,
-          0.8,
-          0
-        ]
+        "apoyo": "base"
       },
-      "extras": [
-        "carro",
-        "cable"
-      ],
       "variantes": [
         {
           "id": "mtc-b",
@@ -196,7 +189,7 @@
           "ficha": "serie-mtc-b",
           "validado": false,
           "aproximacion": true,
-          "aviso": "Fondo aproximado 347 mm, superior a la reserva de 250 mm; trasera no comprobada."
+          "aviso": "Seis módulos frontales visibles y carro dimensionado para la envolvente. Trasera y medidas de fabricante pendientes."
         }
       ]
     }

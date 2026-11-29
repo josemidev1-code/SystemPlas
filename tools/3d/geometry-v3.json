@@ -1,0 +1,173 @@
+{
+  "machine": {
+    "size_bytes": 994528,
+    "triangles": 19792,
+    "dimensions_mm": {
+      "x": 4650.0,
+      "y_glTF": 2279.137,
+      "z_glTF": 2045.0
+    }
+  },
+  "accessories": {
+    "acc-resistencia-cilindro.glb": {
+      "size_bytes": 243256,
+      "triangles": 4240,
+      "dimensions_mm": {
+        "x": 142.0,
+        "y_glTF": 215.986,
+        "z_glTF": 288.0
+      },
+      "mounts": [
+        {
+          "location_blender": [
+            0.105,
+            0,
+            1.19
+          ],
+          "potential_overlaps": 0,
+          "pairs": []
+        },
+        {
+          "location_blender": [
+            0.345,
+            0,
+            1.19
+          ],
+          "potential_overlaps": 0,
+          "pairs": []
+        },
+        {
+          "location_blender": [
+            0.585,
+            0,
+            1.19
+          ],
+          "potential_overlaps": 0,
+          "pairs": []
+        },
+        {
+          "location_blender": [
+            0.825,
+            0,
+            1.19
+          ],
+          "potential_overlaps": 0,
+          "pairs": []
+        }
+      ],
+      "minimum_bore_diameter_mm": 181.861,
+      "max_radial_envelope_mm": 310.85
+    },
+    "acc-resistencia-cilindro-mica.glb": {
+      "size_bytes": 95664,
+      "triangles": 2372,
+      "dimensions_mm": {
+        "x": 132.0,
+        "y_glTF": 202.0,
+        "z_glTF": 250.0
+      },
+      "mounts": [
+        {
+          "location_blender": [
+            0.105,
+            0,
+            1.19
+          ],
+          "potential_overlaps": 0,
+          "pairs": []
+        },
+        {
+          "location_blender": [
+            0.345,
+            0,
+            1.19
+          ],
+          "potential_overlaps": 0,
+          "pairs": []
+        },
+        {
+          "location_blender": [
+            0.585,
+            0,
+            1.19
+          ],
+          "potential_overlaps": 0,
+          "pairs": []
+        },
+        {
+          "location_blender": [
+            0.825,
+            0,
+            1.19
+          ],
+          "potential_overlaps": 0,
+          "pairs": []
+        }
+      ],
+      "minimum_bore_diameter_mm": 181.829,
+      "max_radial_envelope_mm": 264.613
+    },
+    "acc-resistencia-boquilla.glb": {
+      "size_bytes": 38240,
+      "triangles": 856,
+      "dimensions_mm": {
+        "x": 72.0,
+        "y_glTF": 81.998,
+        "z_glTF": 118.0
+      },
+      "mounts": [
+        {
+          "location_blender": [
+            -0.235,
+            0,
+            1.19
+          ],
+          "potential_overlaps": 0,
+          "pairs": []
+        }
+      ],
+      "minimum_bore_diameter_mm": 71.932,
+      "max_radial_envelope_mm": 126.57
+    },
+    "acc-eoat.glb": {
+      "size_bytes": 239448,
+      "triangles": 4572,
+      "dimensions_mm": {
+        "x": 253.0,
+        "y_glTF": 375.0,
+        "z_glTF": 492.0
+      },
+      "mounts": [
+        {
+          "location_blender": [
+            -0.92,
+            0,
+            1.29
+          ],
+          "potential_overlaps": 0,
+          "pairs": []
+        }
+      ]
+    },
+    "acc-hrs.glb": {
+      "size_bytes": 724484,
+      "triangles": 12640,
+      "dimensions_mm": {
+        "x": 508.907,
+        "y_glTF": 296.0,
+        "z_glTF": 325.781
+      },
+      "mounts": [
+        {
+          "location_blender": [
+            -1.78,
+            -1.07,
+            0.8
+          ],
+          "potential_overlaps": 0,
+          "pairs": []
+        }
+      ]
+    }
+  }
+}
