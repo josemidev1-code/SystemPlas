@@ -53,7 +53,7 @@ REELS = [("eoat-3", "Pinza neumática recogiendo una pieza"), ("eoat-2", "Garra 
 def reels_html():
     # Vídeos del cliente (WhatsApp, 2026-11-21), 8 s cada uno sin audio; se reproducen solo en pantalla (assets/js/reels.js)
     return '<div class="reels" data-reels>' + "".join(
-        f'<figure class="reel"><video muted loop playsinline preload="none" poster="assets/video/{v}-poster.jpg" aria-label="{E(t)}">'
+        f'<figure class="reel"><video muted loop playsinline preload="none" data-poster="assets/video/{v}-poster.jpg" aria-label="{E(t)}">'
         f'<source src="assets/video/{v}.mp4" type="video/mp4"></video>'
         f'<button class="reel__btn reel-pause" type="button" aria-label="Reproducir: {E(t)}" aria-pressed="true" data-reel-btn data-pause></button></figure>'
         for v, t in REELS) + '</div>'
@@ -229,7 +229,7 @@ def write(name, body):
 # ---------------------------------------------------------------------------
 # Paso entre páginas: en la página que llega, la foto del producto recibe el nombre compartido antes del
 # primer pintado (por eso va en línea en el <head>; site.js nombra la de la página que se va).
-VT_HEAD = """<script>(()=>{const n=window.navigation;if(!n||!('onpagereveal' in window))return;const l=document.createElement('link');l.rel='expect';l.href='#vt-parsed';l.setAttribute('blocking','render');document.head.append(l);const P=s=>s.replace(/\\/index\\.html$/,'/');const same=(a,b)=>{try{const x=new URL(a,location.href),y=new URL(b,location.href);return x.origin===y.origin&&P(x.pathname)===P(y.pathname)}catch(e){return false}};addEventListener('pagereveal',e=>{const vt=e.viewTransition,f=n.activation&&n.activation.from;if(!vt||!f||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let el=null;for(const a of document.querySelectorAll('a.card[href]'))if(same(a.href,f.url)){el=a.querySelector('.frame__img,img');break}el=el||document.querySelector('[data-gallery-main]');if(!el)return;const r=el.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>innerHeight)return;el.style.viewTransitionName='product-photo';document.documentElement.dataset.vtArrive='1';const c=()=>{el.style.viewTransitionName='';delete document.documentElement.dataset.vtArrive};vt.finished.then(c,c)})})()</script>"""
+VT_HEAD = """<script>(()=>{const n=window.navigation;if(!n||!('onpagereveal' in window))return;const l=document.createElement('link');l.rel='expect';l.href='#vt-parsed';l.setAttribute('blocking','render');document.head.append(l);const P=s=>s.replace(/\\/index\\.html$/,'/');const same=(a,b)=>{try{const x=new URL(a,location.href),y=new URL(b,location.href);return x.origin===y.origin&&P(x.pathname)===P(y.pathname)}catch(e){return false}};addEventListener('pagereveal',e=>{const vt=e.viewTransition,f=n.activation&&n.activation.from;if(vt)vt.ready.catch(()=>{});if(!vt||!f||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let el=null;for(const a of document.querySelectorAll('a.card[href]'))if(same(a.href,f.url)){el=a.querySelector('.frame__img,img');break}el=el||document.querySelector('[data-gallery-main]');if(!el)return;const r=el.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>innerHeight)return;el.style.viewTransitionName='product-photo';document.documentElement.dataset.vtArrive='1';const c=()=>{el.style.viewTransitionName='';delete document.documentElement.dataset.vtArrive};vt.finished.then(c,c)})})()</script>"""
 
 LOCAL_BUSINESS = {
     "@context": "https://schema.org", "@type": "LocalBusiness", "@id": BASE_URL + "#empresa",
@@ -361,7 +361,7 @@ def footer(close_line="Respuesta y envío de recambios en 12 a 24 horas.", scrip
     return f'''<footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--word close--band">
-      <img class="close__bg" src="assets/img/photo-f74695444.jpg" width="1280" height="853" alt="" loading="lazy" decoding="async" data-source="stand-in" data-subject="injection moulding hall">
+      <img class="close__bg" src="assets/img/photo-f74695444.jpg" srcset="assets/img/photo-f74695444-500.jpg 500w, assets/img/photo-f74695444-960.jpg 960w, assets/img/photo-f74695444.jpg 1280w" sizes="100vw" width="1280" height="853" alt="" loading="lazy" decoding="async" data-source="stand-in" data-subject="injection moulding hall">
       <div class="close__in">
         <h2 id="close-h">Presupuesto para su línea de inyección</h2><p class="t-lead">{E(close_line)}</p>
         <div class="btn-row"><a class="btn btn--primary" href="contacto.html">{MAIN_ACTION}{ARROW}</a><a class="btn btn--secondary" href="tel:{TEL}">Llamar al {TEL_TXT}</a></div>
@@ -457,6 +457,7 @@ def card(title, img, href, line=None):
 # Inicio
 # ---------------------------------------------------------------------------
 HOME_EXTRA = '''<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="preload" as="image" href="assets/video/maquina-poster.jpg" fetchpriority="high">
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/picture-develops/moment.js">

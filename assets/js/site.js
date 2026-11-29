@@ -11,7 +11,16 @@ if (video && pause) {
     pause.setAttribute('aria-pressed', String(paused));
     pause.setAttribute('aria-label', paused ? 'Reproducir el vídeo' : 'Pausar el vídeo');
   };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); set(true); }
+  // Ahorro de datos o red lenta: se queda el póster y el vídeo solo se descarga si la persona pulsa reproducir.
+  const net = navigator.connection;
+  const light = net && (net.saveData || /(^|-)2g|3g/.test(net.effectiveType || ''));
+  if (light) {
+    video.removeAttribute('autoplay'); video.preload = 'none';
+    const srcs = [...video.querySelectorAll('source')];
+    srcs.forEach((s) => { s.dataset.src = s.src; s.removeAttribute('src'); });
+    video.load(); set(true);
+    pause.addEventListener('click', () => { if (srcs[0] && !srcs[0].src) { srcs.forEach((s) => { s.src = s.dataset.src; }); video.load(); } }, { capture: true });
+  } else if (matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); set(true); }
   else set(false);
   pause.addEventListener('click', () => {
     if (video.paused) { video.play(); set(false); } else { video.pause(); set(true); }
@@ -62,6 +71,7 @@ const name = (el, vt) => {
   vt.finished.then(clear, clear);
 };
 addEventListener('pageswap', (e) => {
+  if (e.viewTransition) e.viewTransition.ready.catch(() => {}); // una transición abortada no es un error
   if (!e.viewTransition || reduceMotion.matches || !e.activation) return;
   const to = e.activation.entry && e.activation.entry.url;
   if (to) name(cardPhotoFor(to) || main, e.viewTransition);
