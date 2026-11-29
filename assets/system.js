@@ -296,6 +296,9 @@ function forms() {
       try {
         const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(String(res.status));
+        // Algunos servicios (FormSubmit sin activar) responden 200 con success:false: eso no es un envío.
+        const data = await res.clone().json().catch(() => null);
+        if (data && (data.success === false || data.success === 'false')) throw new Error('rechazado');
         clearTimeout(wait); form.reset(); say(form.dataset.sent || 'Sent.');
       } catch {
         clearTimeout(wait); say(form.dataset.failed || 'Not sent: the connection failed. Your words are still here; try again.');

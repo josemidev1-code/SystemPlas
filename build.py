@@ -981,6 +981,7 @@ write("creditos.html", inner("Créditos | System Plast", "Licencias del vídeo y
 # ---------------------------------------------------------------------------
 body = page_head("Página no encontrada", "La dirección que busca no existe o ha cambiado de sitio.") + f'''<section class="pg-section"><div class="wrap measure stack-5">
   <p>Puede volver al inicio, ver el catálogo completo o escribirnos y le ayudamos a encontrar la pieza.</p>
+  <ul class="rows rows--links">{"".join(row_link(c["name"], CAT_LINE[c["slug"]], c["slug"] + ".html") for c in CATS)}</ul>
   <div class="btn-row"><a class="btn btn--primary" href="productos.html">Ver el catálogo{ARROW}</a><a class="btn btn--secondary" href="contacto.html">Contactar</a></div>
 </div></section>
 '''

@@ -167,6 +167,14 @@
 .rows--spec .rows__value { white-space: normal; max-width: 34ch; }
 @media (max-width: 1023px) {
   .gallery, .pdp-info { grid-column: 1 / -1; }
+  /* Ficha en móvil/tableta: nombre, foto y después el texto. Quien busca un recambio reconoce la pieza antes de leer. */
+  .pdp-top { row-gap: var(--s-5); }
+  .pdp-info { display: contents; }
+  .pdp-info > * { grid-column: 1 / -1; order: 3; }
+  .pdp-info > :is(.t-label, h1, .pdp-sub) { order: 1; }
+  .pdp-info > .t-label { margin-bottom: calc(-1 * var(--s-3)); }
+  .pdp-top > .gallery { order: 2; margin-block: var(--s-2) var(--s-3); }
+  @media (min-width: 640px) { .pdp-top > .gallery { max-width: 620px; } }
   .pdp-body { grid-template-columns: 1fr; }
   .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
