@@ -75,6 +75,9 @@ if (form) {
   const prod = q.get('producto');
   const sel = form.querySelector('#f-cat');
   if (cat && sel) [...sel.options].forEach((o) => { if (o.text === cat) sel.value = o.value; });
-  if (prod) form.querySelector('#f-msg').value = `Me interesa recibir presupuesto de: ${prod}.\n\n`;
+  const plantilla = prod === 'Resistencia a medida'
+    ? '\n\nDimensiones (diámetro, ancho, alto): \nTensión (V): \nPotencia (W): \nPerforaciones (posición y diámetro): \nConexión (cable, borna o terminal): \n'
+    : '\n\n';
+  if (prod) form.querySelector('#f-msg').value = `Me interesa recibir presupuesto de: ${prod}.${plantilla}`;
 }
 

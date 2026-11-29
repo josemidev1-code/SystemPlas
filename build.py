@@ -433,7 +433,6 @@ def card(title, img, href, line=None):
 HOME_EXTRA = '''<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
 <link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 '''
 
@@ -452,6 +451,7 @@ HOME_NEWS = "".join(f'''<a class="news-card2" href="{u}" target="_blank" rel="no
           <span class="news-card2__body"><span class="t-label">{E(src)}</span><h3>{E(t)}</h3><span class="more">Leer la noticia{ARROW}</span></span>
         </a>''' for i, t, src, u in NEWS)
 
+RES_QUOTE = contact_url("Resistencia a medida", "Resistencias eléctricas")
 res_rows = "".join(f'<li><span class="rows__name">{k}</span><span class="rows__value">{v}</span></li>' for k, v in [
     ("Dimensiones", "Diámetro, ancho, alto"), ("Tensión", "Voltios de su máquina"), ("Potencia", "En vatios"),
     ("Perforaciones", "Posición y diámetro"), ("Conexión", "Cable, borna o terminal")])
@@ -473,7 +473,7 @@ write("index.html", head("System Plast: componentes para inyectoras de plástico
      deal: hero photo con vídeo de fondo (el cliente pide un vídeo de máquinas detrás, como Botbox; sustituye al hero product repartido),
      nav nav-cards, close close-word, footer footer-columns, rhythm dark-band, buttons solid, mark: logo del cliente
      palette: colores del logo (start.mjs brand), type plex, radius sharp
-     moments: line-carries-colour en #resistencias (la franja oscura) -->
+     moments: picture-develops en #eoat (la franja de resistencias pasó a fondo claro el 29/11/2026 a petición del cliente) -->
 <main id="top">
   <section class="hero hero--photo" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
     <!-- VÍDEO: Pexels 32386599 (licencia Pexels, uso libre). Se cambia aquí por el vídeo propio del cliente. -->
@@ -519,15 +519,15 @@ write("index.html", head("System Plast: componentes para inyectoras de plástico
   </section>
 
 
-  <section class="section ground-inverse" id="resistencias" style="--hm: 2" aria-labelledby="res-h" data-moment="line-carries-colour" data-moment-opts='{{"from": "base"}}'>
+  <section class="section ground-surface" id="resistencias" style="--hm: 2" aria-labelledby="res-h">
     <div class="wrap grid grid--top">
       <div class="span-5 stack-6">
         <div class="section-head">
           <h2 id="res-h">Resistencias fabricadas a su medida</h2>
-          <p>Envíe estos cinco datos y fabricamos la resistencia exacta para su husillo, boquilla o molde.</p>
+          <p>Fabricamos resistencias de mica, cerámica, cobre y aluminio para husillos, boquillas y moldes. Indíquenos estos cinco datos y le preparamos el presupuesto.</p>
         </div>
         <ul class="rows rows--spec">{res_rows}</ul>
-        <a class="link" href="resistencias-electricas.html">Ver resistencias</a>
+        <div class="btn-row res-cta"><a class="btn btn--primary" href="{RES_QUOTE}">Pedir presupuesto a medida{ARROW}</a><a class="link" href="resistencias-electricas.html">Ver resistencias</a></div>
       </div>
       <div class="span-6 start-7 res-wall">{res_tiles}</div>
     </div>

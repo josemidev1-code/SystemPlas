@@ -39,7 +39,14 @@ class Momentos(Base):
         self.has('about-photo" data-moment="picture-develops"', page("quienes-somos.html"))
 
     def test_portada_dos_momentos_como_maximo(self):
-        self.assertEqual(page("index.html").count("data-moment="), 2)
+        self.assertLessEqual(page("index.html").count("data-moment="), 2)
+
+    def test_resistencias_en_fondo_claro_con_presupuesto(self):
+        # el cliente (2026-11-29): la franja negra desentonaba; pasa a fondo claro, sin animación y con CTA directo
+        html = page("index.html")
+        self.has('class="section ground-surface" id="resistencias"', html)
+        self.lacks("line-carries-colour", html)
+        self.has('href="contacto.html?producto=Resistencia%20a%20medida&amp;cat=', html.replace("&cat=", "&amp;cat="))
 
     def test_portada_sin_seccion_de_controladores(self):
         # el cliente (2026-11-21): la sección de controladores sobra en la portada; su tarjeta y su página siguen

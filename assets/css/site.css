@@ -57,10 +57,11 @@
   :is(#hrs, #resistencias, #eoat) > .wrap.grid > :last-child { align-self: stretch; }
   .rows--links .rows__value { white-space: normal; text-align: right; }
   .rows--links .rows__link, .rows--spec > li { padding-block: 12px; }
-  #resistencias .stack-6 > .link { display: none; }
   .closing__links .footer__lede { display: none; }
 }
 /* a linked picture zooms inside its frame */
+.res-cta { align-items: center; gap: var(--s-4) var(--s-6); }
+.res-wall { box-shadow: 0 0 0 1px #e4e6e6; }
 .res-wall > a img, .big-product > .frame__img { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
 .res-wall > a:hover img, .big-product:hover > .frame__img { transform: scale(1.03); }
 @media (prefers-reduced-motion: reduce) { .res-wall > a img, .big-product > .frame__img { transition: none; } }
