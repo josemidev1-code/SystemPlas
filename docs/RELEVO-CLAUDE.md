@@ -55,12 +55,19 @@ Plan aprobado por Josemi con los bloques A–E. Commits: `cbddfa7`, `a18f698`, `
 - Accesibilidad, buenas prácticas y SEO: 100 en las cinco páginas.
 - Escritorio: entre 98 y 99.
 - La web pública antes de estos cambios daba 92 / 75 / 95 (portada, máquina, ficha).
-- **LCP todavía entre 2,6 y 2,9 s** en móvil simulado; el objetivo era 2,5 s o menos.
+- En local (simulación con compresión) el LCP queda entre 2,6 y 2,9 s.
+- **Web pública tras publicar `de8e478`** (Lighthouse móvil, 29/11/2026), todas con CLS 0 y 100 en accesibilidad, buenas prácticas y SEO:
+
+| Página | Rendimiento | LCP |
+|---|---|---|
+| Portada | 92 → **99** | 1,9 s |
+| Máquina 3D | 75 → **98** | 2,2 s |
+| Ficha (anillo) | 95 → **100** | 1,7 s |
+| Catálogo | **99** | 2,0 s |
 - INP: sin datos de campo hasta que haya tráfico real (Search Console / CrUX).
 
 **Pendiente o no comprobado**
 - Safari y móvil real.
-- Lighthouse sobre la web pública tras publicar.
 - `inyectora-montaje-v2.glb` e `inyectora-poster.jpg` ya no se usan (no se descargan); se pueden borrar.
 - Avisos del detector de Impeccable que siguen abiertos:
   - *cramped-padding* en bandas a todo el ancho con `.wrap` interior y en listas con separador: falsos positivos.
