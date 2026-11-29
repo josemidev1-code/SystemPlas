@@ -322,7 +322,7 @@ def build_css():
 CSS_BUNDLE = build_css()
 
 
-def head(title, desc, extra="", pre=""):
+def head(title, desc, extra="", pre="", og=None):
     # pre: lo que debe ir antes de cualquier módulo (un importmap)
     return f'''<!doctype html>
 <html lang="es" data-type="product" data-radius="sharp" data-buttons="solid" data-motion>
@@ -334,7 +334,7 @@ def head(title, desc, extra="", pre=""):
 {pre}<meta property="og:type" content="website">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="{BASE_URL}share.jpg">
+<meta property="og:image" content="{BASE_URL}{og or "share.jpg"}">
 <meta property="og:site_name" content="System Plast">
 <meta property="og:locale" content="es_ES">
 <!--URL-->
@@ -495,7 +495,8 @@ def page_head(title, lead, crumbs=(), video=False, photo=None):
   <div class="decor-ruler" aria-hidden="true"></div>
 </header>
 '''
-    return f'''<header class="pg-head ground-inverse" data-enter>
+    # Cabecera interior en la superficie clara de la marca (antes negra: rompía la identidad de la portada)
+    return f'''<header class="pg-head pg-head--plain ground-surface" data-enter>
   <div class="wrap">{trail}<h1>{E(title)}</h1><p class="t-lead">{E(lead)}</p></div>
   <div class="decor-grid" aria-hidden="true"></div>
   <div class="decor-ruler" aria-hidden="true"></div>
@@ -507,7 +508,8 @@ def card(title, img, href, line=None):
     panel = ""
     if img:
         cls = "panel panel--white" if is_cutout(img) else "panel"
-        panel = f'<div class="{cls}"><img class="frame__img" src="{img_src(img)}" {wh(img_src(img))} alt="{E(title)}" loading="lazy"></div>'
+        # alt vacío: el nombre ya está en el titular de la tarjeta (un lector lo oiría dos veces)
+        panel = f'<div class="{cls}"><img class="frame__img" src="{img_src(img)}" {wh(img_src(img))} alt="" loading="lazy"></div>'
     sub = f'<p>{E(line)}</p>' if line else ""
     return f'<a class="card card--open card--prod" href="{href}">{panel}<h3>{E(title)}</h3>{sub}</a>'
 
@@ -707,11 +709,11 @@ write("index.html", head("System Plast: componentes para inyectoras de plástico
 SITE_JS = '<script type="module" src="assets/js/site.js"></script>\n'
 
 
-def inner(title, desc, active, body, close_line=None, extra="", scripts="", pre=""):
+def inner(title, desc, active, body, close_line=None, extra="", scripts="", pre="", og=None):
     kw = {"scripts": SITE_JS + scripts}
     if close_line:
         kw["close_line"] = close_line
-    write_html = head(title, desc, extra, pre) + nav(active) + '<main id="top">\n<div class="page">\n' + body + '</div>\n<span id="vt-parsed" hidden></span>\n</main>\n' + footer(**kw)
+    write_html = head(title, desc, extra, pre, og) + nav(active) + '<main id="top">\n<div class="page">\n' + body + '</div>\n<span id="vt-parsed" hidden></span>\n</main>\n' + footer(**kw)
     return write_html
 
 
@@ -879,7 +881,7 @@ for slug, f in FICHAS.items():
         {"@type": "ListItem", "position": 2, "name": "Productos", "item": page_url("productos.html")},
         {"@type": "ListItem", "position": 3, "name": cat["name"], "item": page_url(f"{cat['slug']}.html")},
         {"@type": "ListItem", "position": 4, "name": f["title"]}]})
-    write(f"{slug}.html", inner(f"{f['title']} | {cat['name']} | System Plast" if len(f"{f['title']} | {cat['name']} | System Plast") <= 60 else f"{f['title']} | System Plast", desc, "productos.html", body, extra=product_ld, pre=THREE_IMPORTMAP if view3d else "", scripts=PRODUCT3D_JS if view3d else ""))
+    write(f"{slug}.html", inner(f"{f['title']} | {cat['name']} | System Plast" if len(f"{f['title']} | {cat['name']} | System Plast") <= 60 else f"{f['title']} | System Plast", desc, "productos.html", body, extra=product_ld, pre=THREE_IMPORTMAP if view3d else "", scripts=PRODUCT3D_JS if view3d else "", og=img_src(main_img)))
 
 # ---------------------------------------------------------------------------
 # Páginas de categoría
@@ -910,7 +912,10 @@ for c in CATS:
 '''
     body = page_head(t, s, [("Productos", "productos.html"), (c["name"], None)], video=True) + cat_tabs(c["slug"]) + category3d + photos + \
         f'<section class="pg-section"><div class="wrap"><h2 class="grid-h">{len(c["items"])} productos de {E(c["name"])}</h2>{grid}</div></section>\n' + band(bt, bx, "Pedir el catálogo completo", "contacto.html")
-    write(f"{c['slug']}.html", inner(c["seo"][0], meta_desc(c["seo"][1]), "productos.html", body, scripts=(REELS_JS + PRODUCT3D_JS) if category3d else "", pre=THREE_IMPORTMAP if category3d else ""))
+    cat_ld = ld({"@context": "https://schema.org", "@type": "ItemList", "name": c["name"],
+                 "itemListElement": [{"@type": "ListItem", "position": k, "name": n, "url": page_url(f"{sl}.html")}
+                                     for k, (n, sl) in enumerate([(n, sl) for n, i, sl, d in c["items"] if sl], 1)]})
+    write(f"{c['slug']}.html", inner(c["seo"][0], meta_desc(c["seo"][1]), "productos.html", body, scripts=(REELS_JS + PRODUCT3D_JS) if category3d else "", pre=THREE_IMPORTMAP if category3d else "", extra=cat_ld, og=img_src(CAT_IMG[c["slug"]])))
 
 # ---------------------------------------------------------------------------
 # Productos
@@ -927,7 +932,7 @@ def catalog_card(n, i, sl, d, cat):
     panel = ""
     if i:
         pcls = "panel panel--white" if is_cutout(i) else "panel"
-        panel = f'<div class="{pcls}"><img class="frame__img" src="{img_src(i)}" {wh(img_src(i))} alt="{E(n)}" loading="lazy"></div>'
+        panel = f'<div class="{pcls}"><img class="frame__img" src="{img_src(i)}" {wh(img_src(i))} alt="" loading="lazy"></div>'
     return f'<a class="card card--open card--prod" href="{href}">{panel}<h3>{E(n)}</h3>{f"<p>{E(d)}</p>" if d else ""}{marks_html}</a>'
 
 
@@ -1020,9 +1025,9 @@ def cat3d_page():
 </div></section>
 <script type="application/json" id="cat3d-data">{data_json}</script>
 '''
-    write("catalogo-3d.html", inner("Accesorios en 3D | System Plast",
+    write("catalogo-3d.html", inner("Accesorios para inyectoras en 3D | System Plast",
           "Vea en 3D dónde se montan las resistencias, el EOAT y el controlador HRS de System Plast en una inyectora.",
-          "productos.html", body, pre=pre, scripts='<script type="module" src="assets/js/catalogo3d.js"></script>\n'))
+          "productos.html", body, pre=pre, scripts='<script type="module" src="assets/js/catalogo3d.js"></script>\n', og=CAT3D["maquina"]["poster"]))
 
 
 cat3d_page()

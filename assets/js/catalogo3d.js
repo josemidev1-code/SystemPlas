@@ -165,6 +165,10 @@ function fail(e) {
 }
 
 async function init() {
+  // antes que el bucle de render: puede pintar mientras llega la máquina
+  let pins = [];
+  const pv = new THREE.Vector3();
+  const pinPoint = {}; // id -> centro en mundo de sus montajes (se recalcula al cambiar de variante)
   root.dataset.cat3dState = 'loading';
   setStatus('Cargando la máquina…');
 
@@ -277,9 +281,6 @@ async function init() {
 
   // ---- accesorios ---------------------------------------------------------------------------------
   const pickables = [];
-  let pins = [];
-  const pv = new THREE.Vector3();
-  const pinPoint = {}; // id -> centro en mundo de sus montajes (se recalcula al cambiar de variante)
   const groups = {};   // id -> { holders: [Group], extras: [Object3D], variant, placeholder }
   for (const acc of data.accesorios) {
     groups[acc.id] = { holders: [], extras: [], variant: null, placeholder: false };
@@ -393,6 +394,7 @@ async function init() {
     return b;
   });
   function placePins() {
+    if (!pins.length) return;
     const w = stage.clientWidth, h = stage.clientHeight;
     for (const b of pins) {
       const id = b.dataset.acc;
@@ -428,6 +430,8 @@ async function init() {
   api.select = select;
   api.info = () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries });
   api.renderNow = () => renderer.render(scene, camera);
+  // para ajustar encuadres: __cat3d.view([x,y,z], [x,y,z])
+  api.view = (pos, target) => { data.vistas._prueba = { pos, target }; goTo('_prueba', true); };
   // para pruebas: caja en mundo (m) de cada montaje de un accesorio
   api.bounds = id => (groups[id] ? groups[id].holders : []).map(h => { const b = new THREE.Box3().setFromObject(h); return { min: b.min.toArray().map(v => +v.toFixed(3)), max: b.max.toArray().map(v => +v.toFixed(3)) }; });
   // para pruebas: punto de pantalla (CSS px) del primer montaje de un accesorio

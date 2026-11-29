@@ -2467,6 +2467,9 @@ background: var(--p-bg); color: var(--p-ink); font-size: 13px; font-weight: 500;
 .cat3d__3d[hidden] { display: none; }
 .cat3d__quality { margin: 0; color: var(--p-muted); }
 @media (min-width: 1024px) { .cat3d__side { position: sticky; top: calc(var(--nav, 72px) + var(--s-4)); } }
+.pg-head--plain { padding-block: var(--s-8) var(--s-7); border-bottom: 1px solid var(--line); }
+.pg-head--plain h1 { margin-top: var(--s-4); }
+@media (max-width: 639px) { .pg-head--plain { padding-block: var(--s-6) var(--s-6); } }
 /* assets/css/decor.css */
 :root { --decor-c: var(--action); --decor-ease: cubic-bezier(.22, 1, .36, 1); }
 .ground-inverse { --decor-lt: color-mix(in oklab, color-mix(in oklab, var(--p-accent, #037c75) 50%, #fff) 16%, transparent); --decor-lt-band: color-mix(in oklab, color-mix(in oklab, var(--p-accent, #037c75) 50%, #fff) 9%, transparent); }
