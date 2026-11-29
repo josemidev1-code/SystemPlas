@@ -156,8 +156,10 @@ for (const widget of document.querySelectorAll('[data-product3d]')) {
     }
   }
 
-  open.addEventListener('click', () => {
+  let opener = open;
+  function openViewer(from) {
     if (dialog.open) return;
+    opener = from || open;
     if (typeof dialog.showModal !== 'function') {
       inline.hidden = false;
       inline.textContent = 'Este navegador no admite el visor 3D. La fotografía y la ficha están disponibles.';
@@ -169,7 +171,11 @@ for (const widget of document.querySelectorAll('[data-product3d]')) {
     session = s;
     setState('loading', 'Cargando modelo 3D…');
     launch(s);
-  });
+  }
+  open.addEventListener('click', () => openViewer(open));
+  // Accesos secundarios: el botón sobre la foto principal y el enlace «#ver-3d» desde la máquina interactiva
+  for (const b of document.querySelectorAll('[data-product3d-open-ext]')) b.addEventListener('click', () => openViewer(b));
+  if (location.hash === '#ver-3d') openViewer(open);
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target === dialog) {
@@ -181,7 +187,8 @@ for (const widget of document.querySelectorAll('[data-product3d]')) {
     destroy(session);
     session = null;
     setState('idle');
-    open.focus({ preventScroll: true });
+    opener.focus({ preventScroll: true });
+    if (location.hash === '#ver-3d') history.replaceState(null, '', location.pathname + location.search);
   });
   reset.addEventListener('click', () => session?.fit?.());
 }

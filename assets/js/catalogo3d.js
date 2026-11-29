@@ -28,6 +28,95 @@ root.dataset.cat3dQuality = quality;
 const api = window.__cat3d = { ready: false, error: null, selected: null, accesorios: {}, contexts: 0 };
 
 const css = n => getComputedStyle(stage).getPropertyValue(n).trim();
+const pinsEl = root.querySelector('[data-cat3d-pins]');
+const startBtn = root.querySelector('[data-cat3d-start]');
+root.dataset.js = '1';
+
+// ---------------------------------------------------------------------------------------------------
+// Selección: funciona sin WebGL (panel, enlaces, presupuesto); la escena 3D se engancha cuando está lista
+// ---------------------------------------------------------------------------------------------------
+const sel = { id: null, variant: {} };
+for (const a of data.accesorios) sel.variant[a.id] = a.variantes[0].id;
+const params = new URLSearchParams(location.search);
+const wanted = data.accesorios.find(a => a.id === params.get('acc'));
+if (wanted && wanted.variantes.some(v => v.id === params.get('v'))) sel.variant[wanted.id] = params.get('v');
+let scene3d = null; // { focus(id), setVariant(acc, v), placeholder(id) }
+
+function variantOf(acc) { return acc.variantes.find(x => x.id === sel.variant[acc.id]) || acc.variantes[0]; }
+
+function select(id) {
+  sel.id = data.accesorios.some(a => a.id === id) ? id : null;
+  api.selected = sel.id;
+  for (const b of listBtns) b.setAttribute('aria-pressed', String(b.dataset.cat3dItem === sel.id));
+  scene3d?.focus(sel.id);
+  syncPanel();
+  syncUrl();
+}
+
+function syncUrl() {
+  try {
+    const url = new URL(location.href);
+    if (sel.id) { url.searchParams.set('acc', sel.id); url.searchParams.set('v', sel.variant[sel.id]); }
+    else { url.searchParams.delete('acc'); url.searchParams.delete('v'); }
+    history.replaceState(null, '', url);
+  } catch {}
+}
+
+function syncPanel() {
+  const acc = data.accesorios.find(a => a.id === sel.id);
+  panel.hidden = !acc;
+  resetBtn.hidden = !acc;
+  for (const b of listBtns) {
+    const st = api.accesorios[b.dataset.cat3dItem];
+    const chip = b.querySelector('[data-cat3d-chip]');
+    // «orientativo» lo dice la nota común; el chip solo avisa de lo que aún no está modelado
+    if (chip) chip.textContent = !st || st.modelo === 'glb' || st.modelo === 'aproximacion' ? '' : st.modelo === 'sin-validar' ? 'Modelo en validación' : 'Modelo en preparación';
+  }
+  if (!acc) return;
+  const v = variantOf(acc);
+  const placeholder = scene3d ? scene3d.placeholder(acc.id) : false;
+  panel.querySelector('[data-cat3d-name]').textContent = v.nombre_ficha || acc.nombre;
+  panel.querySelector('[data-cat3d-variant]').textContent = acc.variantes.length > 1 ? `${acc.nombre} · ${v.nombre}` : acc.nombre;
+  panel.querySelector('[data-cat3d-text]').textContent = v.texto || '';
+  const photo = panel.querySelector('[data-cat3d-photo]');
+  photo.hidden = !v.foto;
+  if (v.foto && photo.getAttribute('src') !== v.foto) { photo.src = v.foto; photo.alt = v.nombre_ficha || acc.nombre; }
+  const pendEl = panel.querySelector('[data-cat3d-pending]');
+  pendEl.hidden = !placeholder && !v.aproximacion;
+  pendEl.textContent = v.aproximacion && !placeholder ? 'Representación orientativa: dimensiones y encaje pendientes de validación industrial. ' + (v.aviso || '') : v.disponible && !v.validado
+    ? 'Modelo 3D en validación: hasta comprobar su encaje en la máquina, el volumen marca su posición y su tamaño aproximado.'
+    : 'Modelo 3D en preparación: el volumen marca su posición y su tamaño aproximado.';
+  const link = panel.querySelector('[data-cat3d-link]'); link.href = v.url; link.querySelector('span').textContent = v.enlace;
+  const view3d = panel.querySelector('[data-cat3d-3d]'); view3d.hidden = !v.ver3d; if (v.ver3d) view3d.href = v.ver3d;
+  panel.querySelector('[data-cat3d-quote]').href = v.presupuesto;
+  const vs = panel.querySelector('[data-cat3d-variants]');
+  const refocus = vs.contains(document.activeElement);
+  vs.hidden = acc.variantes.length < 2;
+  vs.replaceChildren(...acc.variantes.map(x => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'cat3d__chipbtn'; b.textContent = x.nombre;
+    b.setAttribute('aria-pressed', String(x.id === sel.variant[acc.id]));
+    b.addEventListener('click', () => {
+      if (x.id === sel.variant[acc.id]) return;
+      sel.variant[acc.id] = x.id; syncUrl();
+      if (scene3d) scene3d.setVariant(acc, x); else syncPanel();
+    });
+    return b;
+  }));
+  if (refocus) vs.querySelector('[aria-pressed="true"]')?.focus();
+}
+
+for (const b of listBtns) b.addEventListener('click', () => {
+  select(b.dataset.cat3dItem === sel.id ? null : b.dataset.cat3dItem);
+  if (!sel.id) return;
+  // en una columna la lista queda bajo la escena: con 3D, llevar la escena a la vista para ver el giro;
+  // sin 3D, llevar a la vista el panel con la ficha y el presupuesto
+  const target = scene3d ? stage : panel, r = target.getBoundingClientRect();
+  if (r.bottom > innerHeight || r.top < 0) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: scene3d ? 'start' : 'nearest' });
+});
+resetBtn.addEventListener('click', () => select(null));
+root.addEventListener('keydown', e => { if (e.key === 'Escape' && sel.id) select(null); });
+if (wanted) select(wanted.id);
 
 function webglOk() {
   try { const c = document.createElement('canvas'); const gl = c.getContext('webgl2'); if (!gl) return false; gl.getExtension('WEBGL_lose_context')?.loseContext(); return true; } catch (e) { return false; }
@@ -38,9 +127,17 @@ function setStatus(t, kind = '') { statusEl.textContent = t; statusEl.dataset.ki
 // ---------------------------------------------------------------------------------------------------
 // Arranque diferido: Three.js y los GLB solo se cargan cuando la escena entra en pantalla
 // ---------------------------------------------------------------------------------------------------
+// En móvil o pantalla estrecha el 3D espera a que el visitante lo pida: la imagen fija ya enseña la máquina
+// y no se gasta batería, datos ni hilo principal en quien solo quiere la ficha.
+const askFirst = choice === 'auto' && (coarse || innerWidth < 768);
 if (quality === 'static' || !webglOk()) {
   root.dataset.cat3dState = 'fallback';
-  setStatus('Vista estática: consulte las fichas de los accesorios o seleccione una calidad 3D.', 'warn');
+  setStatus('Vista estática: elija un accesorio en la lista para ver su ficha, o seleccione una calidad 3D.', 'warn');
+} else if (askFirst) {
+  root.dataset.cat3dState = 'idle';
+  setStatus('Imagen fija de la máquina. Elija un accesorio en la lista o explore la máquina en 3D.');
+  startBtn.hidden = false;
+  startBtn.addEventListener('click', () => { startBtn.hidden = true; start().catch(fail); }, { once: true });
 } else {
   if (!('IntersectionObserver' in window)) start().catch(fail);
   else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start().catch(fail); } }, { rootMargin: '300px' });
@@ -123,7 +220,7 @@ async function init() {
           else { fail(new Error('Rendimiento 3D insuficiente')); renderer.dispose(); return; }
         }
       }
-      lastFrame = t; renderer.render(scene, camera); needs = false;
+      lastFrame = t; renderer.render(scene, camera); needs = false; placePins();
     }
     if (moving || damp) raf = requestAnimationFrame(frame);
   }
@@ -180,6 +277,9 @@ async function init() {
 
   // ---- accesorios ---------------------------------------------------------------------------------
   const pickables = [];
+  let pins = [];
+  const pv = new THREE.Vector3();
+  const pinPoint = {}; // id -> centro en mundo de sus montajes (se recalcula al cambiar de variante)
   const groups = {};   // id -> { holders: [Group], extras: [Object3D], variant, placeholder }
   for (const acc of data.accesorios) {
     groups[acc.id] = { holders: [], extras: [], variant: null, placeholder: false };
@@ -208,6 +308,7 @@ async function init() {
       try { model = (await loader.loadAsync(variant.glb)).scene; } catch (e) { console.warn('cat3d: no se pudo cargar', variant.glb, e); model = null; }
     }
     if (g.variant !== variant.id) return; // se cambió de variante mientras cargaba
+    pinPoint[acc.id] = undefined;
     g.placeholder = !model;
     for (const h of g.holders) {
       h.clear();
@@ -239,7 +340,7 @@ async function init() {
     return g;
   }
 
-  await Promise.all(data.accesorios.map(a => loadVariant(a, a.variantes[0])));
+  await Promise.all(data.accesorios.map(a => loadVariant(a, variantOf(a))));
 
   // ---- selección -----------------------------------------------------------------------------------
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -262,7 +363,7 @@ async function init() {
       if (m.parent && m.parent.userData.placeholder && mat.opacity !== undefined && mat.transparent && !m.isLineSegments) mat.opacity = [0.32, 0.45, 0.6][level];
     });
   }
-  function refreshTints() { for (const id in groups) tint(id, id === api.selected ? 2 : id === hoverId ? 1 : 0); request(); }
+  function refreshTints() { for (const id in groups) tint(id, id === sel.id ? 2 : id === hoverId ? 1 : 0); request(); }
 
   let down = null;
   canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
@@ -271,7 +372,7 @@ async function init() {
     const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
     if (moved > 6 || dt > 600) return;
     const id = pick(e);
-    if (id) select(id); else if (api.selected) select(null);
+    if (id) select(id); else if (sel.id) select(null);
   });
   if (!coarse) canvas.addEventListener('pointermove', e => {
     if (e.buttons) return;
@@ -280,56 +381,44 @@ async function init() {
   });
   canvas.addEventListener('pointerleave', () => { if (hoverId) { hoverId = null; canvas.style.cursor = ''; refreshTints(); } });
 
-  function select(id) {
-    api.selected = id;
-    const acc = data.accesorios.find(a => a.id === id);
-    goTo(acc ? acc.vista : 'general');
-    for (const b of listBtns) b.setAttribute('aria-pressed', String(b.dataset.cat3dItem === id));
-    refreshTints(); syncPanel();
-  }
-
-  function syncPanel() {
-    const acc = data.accesorios.find(a => a.id === api.selected);
-    panel.hidden = !acc;
-    resetBtn.hidden = !acc;
-    for (const b of listBtns) {
-      const st = api.accesorios[b.dataset.cat3dItem];
-      const chip = b.querySelector('[data-cat3d-chip]');
-      if (chip && st) chip.textContent = st.modelo === 'glb' ? '' : st.modelo === 'aproximacion' ? 'Modelo orientativo' : st.modelo === 'sin-validar' ? 'Modelo en validación' : 'Modelo en preparación';
-    }
-    if (!acc) return;
-    const g = groups[acc.id], v = acc.variantes.find(x => x.id === g.variant) || acc.variantes[0];
-    panel.querySelector('[data-cat3d-name]').textContent = acc.nombre;
-    panel.querySelector('[data-cat3d-variant]').textContent = v.nombre;
-    panel.querySelector('[data-cat3d-text]').textContent = v.texto || '';
-    const pendEl = panel.querySelector('[data-cat3d-pending]');
-    pendEl.hidden = !g.placeholder && !v.aproximacion;
-    pendEl.textContent = v.aproximacion && !g.placeholder ? "Representación orientativa: dimensiones y encaje pendientes de validación industrial. " + (v.aviso || "") : v.disponible && !v.validado
-      ? 'Modelo 3D en validación: hasta comprobar su encaje en la máquina, el volumen marca su posición y su tamaño aproximado.'
-      : 'Modelo 3D en preparación: el volumen marca su posición y su tamaño aproximado.';
-    const link = panel.querySelector('[data-cat3d-link]'); link.href = v.url; link.querySelector('span').textContent = v.enlace;
-    panel.querySelector('[data-cat3d-quote]').href = v.presupuesto;
-    const vs = panel.querySelector('[data-cat3d-variants]');
-    const refocus = vs.contains(document.activeElement);
-    vs.hidden = acc.variantes.length < 2;
-    vs.replaceChildren(...acc.variantes.map(x => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'cat3d__chipbtn'; b.textContent = x.nombre;
-      b.setAttribute('aria-pressed', String(x.id === g.variant));
-      b.addEventListener('click', () => { if (x.id !== g.variant) loadVariant(acc, x).then(() => refreshTints()); });
-      return b;
-    }));
-    if (refocus) vs.querySelector('[aria-pressed="true"]')?.focus();
-  }
-
-  for (const b of listBtns) b.addEventListener('click', () => {
-    select(b.dataset.cat3dItem === api.selected ? null : b.dataset.cat3dItem);
-    // en una columna la lista queda bajo la escena: llevarla a la vista para ver el cambio de cámara
-    const r = stage.getBoundingClientRect();
-    if (r.bottom > innerHeight || r.top < 0) stage.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  // ---- puntos sobre la escena: un toque lleva al accesorio (la lista es el camino con teclado) ---------
+  pins = data.accesorios.map(a => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'cat3d__pin'; b.dataset.acc = a.id; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true');
+    const dot = document.createElement('span'); dot.className = 'cat3d__pin-dot';
+    const label = document.createElement('span'); label.className = 'cat3d__pin-label'; label.textContent = a.nombre;
+    b.append(dot, label);
+    b.addEventListener('click', () => select(sel.id === a.id ? null : a.id));
+    pinsEl.append(b);
+    return b;
   });
-  resetBtn.addEventListener('click', () => select(null));
-  root.addEventListener('keydown', e => { if (e.key === 'Escape' && api.selected) select(null); });
+  function placePins() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    for (const b of pins) {
+      const id = b.dataset.acc;
+      if (pinPoint[id] === undefined) {
+        const box = new THREE.Box3();
+        for (const hd of groups[id].holders) box.expandByObject(hd);
+        pinPoint[id] = box.isEmpty() ? null : box.getCenter(new THREE.Vector3());
+      }
+      const p = pinPoint[id];
+      if (!p) { b.hidden = true; continue; }
+      pv.copy(p).project(camera);
+      const off = pv.z > 1 || Math.abs(pv.x) > 0.96 || Math.abs(pv.y) > 0.94;
+      b.hidden = off;
+      if (!off) b.style.transform = `translate(${((pv.x + 1) / 2 * w).toFixed(1)}px, ${((1 - pv.y) / 2 * h).toFixed(1)}px)`;
+      b.dataset.on = String(id === sel.id);
+    }
+  }
+
+  scene3d = {
+    focus(id) { const acc = data.accesorios.find(a => a.id === id); goTo(acc ? acc.vista : 'general'); refreshTints(); },
+    setVariant: (acc, v) => loadVariant(acc, v).then(refreshTints),
+    placeholder: id => !!(groups[id] && groups[id].placeholder),
+  };
+  if (sel.id) scene3d.focus(sel.id);
+  syncPanel();
+
   document.addEventListener('visibilitychange', () => { if (!document.hidden) request(); });
 
   root.dataset.cat3dState = 'ready';
