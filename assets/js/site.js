@@ -71,7 +71,7 @@ const name = (el, vt) => {
   vt.finished.then(clear, clear);
 };
 addEventListener('pageswap', (e) => {
-  if (e.viewTransition) e.viewTransition.ready.catch(() => {}); // una transición abortada no es un error
+  if (e.viewTransition) ['ready', 'updateCallbackDone', 'finished'].forEach((k) => e.viewTransition[k].catch(() => {})); // una transición abortada no es un error
   if (!e.viewTransition || reduceMotion.matches || !e.activation) return;
   const to = e.activation.entry && e.activation.entry.url;
   if (to) name(cardPhotoFor(to) || main, e.viewTransition);

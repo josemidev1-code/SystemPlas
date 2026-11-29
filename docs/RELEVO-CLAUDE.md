@@ -12,7 +12,25 @@ Web: https://josemidev1-code.github.io/SystemPlas/
 - Visores individuales «Ver en 3D» en las fichas de anillo cerámico, cobre, mica, Serie MTC-B y en la categoría EOAT (el conjunto es un ejemplo de herramienta completa, no una pinza individual vendida). Los cuatro modelos texturizados multivista de Tripo se usan en las vistas individuales, sin forzar su encaje en la máquina. Carga del motor y GLB únicamente al pulsar; gira y acerca, cierre y restablecimiento; foto real si no hay WebGL. Mantener las fotografías y avisos de modelos ilustrativos.
 - Source of truth: `build.py`, `data/productos.json`, `data/accesorios3d.json`, `data/productos3d.json`; JS `assets/js/catalogo3d.js` / `producto3d.js`; CSS `assets/css/site.css`. No editar HTML generado como fuente única. Los modelos no son CAD certificados ni permiten inferir medidas reales.
 
-## Solo quedan estas cuatro prioridades
+## Estado al 29/11/2026 (Claude)
+
+| Prioridad | Estado |
+|---|---|
+| 1. Franja de resistencias | **Hecha.** Fondo claro (`ground-surface`), sin `line-carries-colour`, texto de qué se fabrica, cinco datos y botón «Pedir presupuesto a medida» que abre el formulario con la categoría y una plantilla de los cinco datos. Revisada a 375, 1024 y 1440 px. |
+| 2. SEO | **Hecho en el código.** Descripciones únicas (antes 9 fichas HRS compartían la de la categoría) y cortadas en palabra completa, títulos de categoría por búsqueda, `BreadcrumbList` en todas las interiores, `Product` sin precios ni valoraciones. Dominio en `SITE_DOMAIN` (ver `docs/DOMINIO.md`). **Pendiente:** DNS de systemplas.com y Search Console (propietario). |
+| 2. Rendimiento | **Hecho.** Pósters de los vídeos EOAT diferidos (~280 KB menos al entrar), pie con `srcset`, vídeo de portada en póster con ahorro de datos o 2G/3G, póster LCP precargado. Three.js/GLB solo al pulsar en fichas (comprobado). LCP medido en local ~0,5 s con CLS 0. **No medido:** Lighthouse/PageSpeed sobre la web pública (pasarlo tras publicar). |
+| 3. Chatbot Groq | **Aplazado a petición de Josemi** hasta cerrar el frontend. Falta elegir hosting del backend y la clave. |
+| 4. UX | **Hecho.** Ficha en móvil con nombre y foto antes del texto, formulario que ya no anuncia «enviado» si FormSubmit responde `success:false`, 404 con las cuatro familias. Sin enlaces rotos, sin desbordamiento horizontal en 32 páginas × 360/768/1024 px, auditoría de nombres accesibles/labels/encabezados limpia. Visor 3D y catálogo 3D probados en Chrome. **No probado:** Safari y móvil real. |
+
+## Bloqueos que dependen del cliente
+
+1. **Formulario:** confirmar que FormSubmit está activado para info@systemplas.com (el primer envío manda un correo de activación). Hasta entonces la web avisa del fallo y ofrece WhatsApp.
+2. **Dominio:** dónde está contratado systemplas.com para apuntar el DNS (`docs/DOMINIO.md`) sin tocar el correo.
+3. **Datos publicados:** confirmar «20 años», «+50 clientes», los seis logos de clientes, «recambios en 12–24 h» y «envíos a todo el mundo».
+4. **Chatbot:** hosting del backend y `GROQ_API_KEY`.
+5. **Analítica:** solo si el cliente la quiere, con aviso de cookies.
+
+## Las cuatro prioridades originales
 
 ### 1. Arreglar la sección negra de accesorios/resistencias a medida
 
