@@ -20,13 +20,8 @@
 <meta name="theme-color" content="#f2f3f3">
 <meta name="site-kind" content="tech">
 <meta name="page-type" content="product">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/bundle.css?v=a7bd2aff5c">
 <style>
 :root {
   --p-bg: #f2f3f3; --p-surface: #e5e7e7; --p-ink: #16191b; --p-muted: #596164;
@@ -42,8 +37,6 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/decor.css">
 <script type="module" src="assets/js/entrance.js"></script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>(()=>{const n=window.navigation;if(!n||!('onpagereveal' in window))return;const l=document.createElement('link');l.rel='expect';l.href='#vt-parsed';l.setAttribute('blocking','render');document.head.append(l);const P=s=>s.replace(/\/index\.html$/,'/');const same=(a,b)=>{try{const x=new URL(a,location.href),y=new URL(b,location.href);return x.origin===y.origin&&P(x.pathname)===P(y.pathname)}catch(e){return false}};addEventListener('pagereveal',e=>{const vt=e.viewTransition,f=n.activation&&n.activation.from;if(vt){vt.ready.catch(()=>{});vt.updateCallbackDone.catch(()=>{});vt.finished.catch(()=>{})}if(!vt||!f||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let el=null;for(const a of document.querySelectorAll('a.card[href]'))if(same(a.href,f.url)){el=a.querySelector('.frame__img,img');break}el=el||document.querySelector('[data-gallery-main]');if(!el)return;const r=el.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>innerHeight)return;el.style.viewTransitionName='product-photo';document.documentElement.dataset.vtArrive='1';const c=()=>{el.style.viewTransitionName='';delete document.documentElement.dataset.vtArrive};vt.finished.then(c,c)})})()</script>
@@ -60,24 +53,24 @@
     <a class="nav__top-in-social" href="https://www.linkedin.com/company/system-plas/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4z"/></svg></a>
   </div></div>
   <div class="wrap nav__bar">
-    <a class="nav__logo" href="index.html"><img src="assets/img/logo-320.png" alt="System Plast" width="320" height="139"></a>
+    <a class="nav__logo" href="index.html"><img src="assets/img/logo-320.webp" alt="System Plast" width="320" height="139"></a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item">
         <a class="nav__link" href="productos.html" aria-current="page">Productos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu"><div class="wrap grid"><a class="menu-card span-3" href="hrs-controladores.html">
-              <div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/hrs-1.jpg" width="561" height="479" srcset="assets/img/web/sin-fondo/hrs-1-360.jpg 360w, assets/img/web/sin-fondo/hrs-1.jpg 561w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></div>
+              <div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/hrs-1.webp" width="561" height="479" srcset="assets/img/web/sin-fondo/hrs-1-360.webp 360w, assets/img/web/sin-fondo/hrs-1.webp 561w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></div>
               <span class="t-card">HRS Controladores</span>
               <span class="t-small muted">Monozona, multizona y secuencia para valve gate.</span>
             </a><a class="menu-card span-3" href="resistencias-electricas.html">
-              <div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/res-2.jpg" width="610" height="445" srcset="assets/img/web/sin-fondo/res-2-360.jpg 360w, assets/img/web/sin-fondo/res-2.jpg 610w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></div>
+              <div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/res-2.webp" width="610" height="445" srcset="assets/img/web/sin-fondo/res-2-360.webp 360w, assets/img/web/sin-fondo/res-2.webp 610w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></div>
               <span class="t-card">Resistencias eléctricas</span>
               <span class="t-small muted">Mica, aluminio, cobre, cerámica e infrarrojos.</span>
             </a><a class="menu-card span-3" href="eoat-accesorio-robotica.html">
-              <div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/eoat-3.jpg" width="503" height="318" srcset="assets/img/web/sin-fondo/eoat-3-360.jpg 360w, assets/img/web/sin-fondo/eoat-3.jpg 503w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></div>
+              <div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/eoat-3.webp" width="503" height="318" srcset="assets/img/web/sin-fondo/eoat-3-360.webp 360w, assets/img/web/sin-fondo/eoat-3.webp 503w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></div>
               <span class="t-card">EOAT accesorio robótica</span>
               <span class="t-small muted">Pinzas, ventosas, cambiadores y perfilería.</span>
             </a><a class="menu-card span-3" href="estanterias-moldes.html">
-              <div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/est-1.jpg" width="600" height="400" srcset="assets/img/web/sin-fondo/est-1-360.jpg 360w, assets/img/web/sin-fondo/est-1.jpg 600w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></div>
+              <div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/est-1.webp" width="600" height="400" srcset="assets/img/web/sin-fondo/est-1-360.webp 360w, assets/img/web/sin-fondo/est-1.webp 600w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></div>
               <span class="t-card">Estanterías moldes</span>
               <span class="t-small muted">Racks, cajones extraíbles y carros para moldes.</span>
             </a></div>
@@ -112,7 +105,7 @@
         <li><span class="rows__name">Envíos</span><span class="rows__value">A todo el mundo</span></li>
       </ul>
     </div>
-    <div class="gallery"><div class="gallery-main"><img data-gallery-main src="assets/img/web/sin-fondo/p/serie-mtc-b-1.jpg" width="700" height="700" alt="Serie MTC-B"><button class="gallery-3d" type="button" data-product3d-open-ext aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 22 7v10l-10 5L2 17V7zM2 7l10 5 10-5M12 12v10"/></svg><span>Ver en 3D</span></button></div><div class="thumbs"><button type="button" data-gallery-thumb data-src="assets/img/web/sin-fondo/p/serie-mtc-b-1.jpg" aria-pressed="true" aria-label="Ver imagen 1"><img src="assets/img/web/sin-fondo/p/serie-mtc-b-1.jpg" width="721" height="652" srcset="assets/img/web/sin-fondo/p/serie-mtc-b-1-360.jpg 360w, assets/img/web/sin-fondo/p/serie-mtc-b-1.jpg 721w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></button><button type="button" data-gallery-thumb data-src="assets/img/web/p/serie-mtc-b-2.jpg" aria-pressed="false" aria-label="Ver imagen 2"><img src="assets/img/web/p/serie-mtc-b-2.jpg" width="900" height="900" srcset="assets/img/web/p/serie-mtc-b-2-360.jpg 360w, assets/img/web/p/serie-mtc-b-2.jpg 900w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></button><button type="button" data-gallery-thumb data-src="assets/img/web/p/serie-mtc-b-3.jpg" aria-pressed="false" aria-label="Ver imagen 3"><img src="assets/img/web/p/serie-mtc-b-3.jpg" width="900" height="900" srcset="assets/img/web/p/serie-mtc-b-3-360.jpg 360w, assets/img/web/p/serie-mtc-b-3.jpg 900w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></button><button type="button" data-gallery-thumb data-src="assets/img/web/p/serie-mtc-b-4.jpg" aria-pressed="false" aria-label="Ver imagen 4"><img src="assets/img/web/p/serie-mtc-b-4.jpg" width="900" height="900" srcset="assets/img/web/p/serie-mtc-b-4-360.jpg 360w, assets/img/web/p/serie-mtc-b-4.jpg 900w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></button><button type="button" data-gallery-thumb data-src="assets/img/web/p/serie-mtc-b-5.jpg" aria-pressed="false" aria-label="Ver imagen 5"><img src="assets/img/web/p/serie-mtc-b-5.jpg" width="900" height="900" srcset="assets/img/web/p/serie-mtc-b-5-360.jpg 360w, assets/img/web/p/serie-mtc-b-5.jpg 900w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></button></div><div class="product3d" id="ver-3d" data-product3d data-model="assets/3d/productos/tripo-hrs-multivista.glb" data-direction="[1.25, 0.9, 2.5]">
+    <div class="gallery"><div class="gallery-main"><img data-gallery-main src="assets/img/web/sin-fondo/p/serie-mtc-b-1.webp" width="700" height="700" alt="Serie MTC-B"><button class="gallery-3d" type="button" data-product3d-open-ext aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 22 7v10l-10 5L2 17V7zM2 7l10 5 10-5M12 12v10"/></svg><span>Ver en 3D</span></button></div><div class="thumbs"><button type="button" data-gallery-thumb data-src="assets/img/web/sin-fondo/p/serie-mtc-b-1.webp" aria-pressed="true" aria-label="Ver imagen 1"><img src="assets/img/web/sin-fondo/p/serie-mtc-b-1.webp" width="721" height="652" srcset="assets/img/web/sin-fondo/p/serie-mtc-b-1-360.webp 360w, assets/img/web/sin-fondo/p/serie-mtc-b-1.webp 721w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></button><button type="button" data-gallery-thumb data-src="assets/img/web/p/serie-mtc-b-2.webp" aria-pressed="false" aria-label="Ver imagen 2"><img src="assets/img/web/p/serie-mtc-b-2.webp" width="900" height="900" srcset="assets/img/web/p/serie-mtc-b-2-360.webp 360w, assets/img/web/p/serie-mtc-b-2.webp 900w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></button><button type="button" data-gallery-thumb data-src="assets/img/web/p/serie-mtc-b-3.webp" aria-pressed="false" aria-label="Ver imagen 3"><img src="assets/img/web/p/serie-mtc-b-3.webp" width="900" height="900" srcset="assets/img/web/p/serie-mtc-b-3-360.webp 360w, assets/img/web/p/serie-mtc-b-3.webp 900w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></button><button type="button" data-gallery-thumb data-src="assets/img/web/p/serie-mtc-b-4.webp" aria-pressed="false" aria-label="Ver imagen 4"><img src="assets/img/web/p/serie-mtc-b-4.webp" width="900" height="900" srcset="assets/img/web/p/serie-mtc-b-4-360.webp 360w, assets/img/web/p/serie-mtc-b-4.webp 900w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></button><button type="button" data-gallery-thumb data-src="assets/img/web/p/serie-mtc-b-5.webp" aria-pressed="false" aria-label="Ver imagen 5"><img src="assets/img/web/p/serie-mtc-b-5.webp" width="900" height="900" srcset="assets/img/web/p/serie-mtc-b-5-360.webp 360w, assets/img/web/p/serie-mtc-b-5.webp 900w" sizes="(max-width: 639px) 50vw, 40vw" alt="" loading="lazy"></button></div><div class="product3d" id="ver-3d" data-product3d data-model="assets/3d/productos/tripo-hrs-multivista.glb" data-direction="[1.25, 0.9, 2.5]">
   <div class="product3d__intro">
     <span class="product3d__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 22 7v10l-10 5L2 17V7zM2 7l10 5 10-5M12 12v10"/></svg></span>
     <div class="product3d__copy"><strong>Explore el accesorio</strong><span>Gírelo y acérquelo, o vea dónde se instala en la inyectora.</span></div>
@@ -125,7 +118,7 @@
       <button class="product3d__close" type="button" data-product3d-close aria-label="Cerrar visor 3D">×</button>
     </div>
     <div class="product3d__stage" data-product3d-stage aria-busy="false">
-      <img src="assets/img/web/p/serie-mtc-b-2.jpg" alt="Fotografía de referencia" loading="lazy" decoding="async" class="product3d__photo">
+      <img src="assets/img/web/p/serie-mtc-b-2.webp" alt="Fotografía de referencia" loading="lazy" decoding="async" class="product3d__photo">
       <p class="product3d__status" data-product3d-status role="status">Preparando el modelo…</p>
     </div>
     <div class="product3d__tools"><span>Arrastre para girar · Rueda o pellizco para acercar</span><button class="btn btn--secondary" data-product3d-reset type="button" disabled>Restablecer vista</button></div>
@@ -138,7 +131,7 @@
 </div></section>
 <section class="pg-section"><div class="wrap">
   <div class="section-head section-head--row"><h2>Más productos de HRS Controladores</h2><a class="link" href="hrs-controladores.html">Ver la categoría</a></div>
-  <div class="prod-grid"><a class="card card--open card--prod" href="serie-mtc-g.html"><div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/hrs-2.jpg" width="576" height="359" srcset="assets/img/web/sin-fondo/hrs-2-360.jpg 360w, assets/img/web/sin-fondo/hrs-2.jpg 576w" sizes="(max-width: 639px) 50vw, 40vw" alt="Serie MTC-G" loading="lazy"></div><h3>Serie MTC-G</h3></a><a class="card card--open card--prod" href="serie-mtc-h.html"><div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/hrs-3.jpg" width="310" height="608" srcset="assets/img/web/sin-fondo/hrs-3-360.jpg 360w, assets/img/web/sin-fondo/hrs-3.jpg 310w" sizes="(max-width: 639px) 50vw, 40vw" alt="Serie MTC-H" loading="lazy"></div><h3>Serie MTC-H</h3></a><a class="card card--open card--prod" href="serie-mtc-i.html"><div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/hrs-4.jpg" width="620" height="426" srcset="assets/img/web/sin-fondo/hrs-4-360.jpg 360w, assets/img/web/sin-fondo/hrs-4.jpg 620w" sizes="(max-width: 639px) 50vw, 40vw" alt="Serie MTC-I" loading="lazy"></div><h3>Serie MTC-I</h3></a><a class="card card--open card--prod" href="serie-tg.html"><div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/hrs-5.jpg" width="595" height="457" srcset="assets/img/web/sin-fondo/hrs-5-360.jpg 360w, assets/img/web/sin-fondo/hrs-5.jpg 595w" sizes="(max-width: 639px) 50vw, 40vw" alt="Serie TG" loading="lazy"></div><h3>Serie TG</h3></a></div>
+  <div class="prod-grid"><a class="card card--open card--prod" href="serie-mtc-g.html"><div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/hrs-2.webp" width="576" height="359" srcset="assets/img/web/sin-fondo/hrs-2-360.webp 360w, assets/img/web/sin-fondo/hrs-2.webp 576w" sizes="(max-width: 639px) 50vw, 40vw" alt="Serie MTC-G" loading="lazy"></div><h3>Serie MTC-G</h3></a><a class="card card--open card--prod" href="serie-mtc-h.html"><div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/hrs-3.webp" width="310" height="608" srcset="assets/img/web/sin-fondo/hrs-3-360.webp 360w, assets/img/web/sin-fondo/hrs-3.webp 310w" sizes="(max-width: 639px) 50vw, 40vw" alt="Serie MTC-H" loading="lazy"></div><h3>Serie MTC-H</h3></a><a class="card card--open card--prod" href="serie-mtc-i.html"><div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/hrs-4.webp" width="620" height="426" srcset="assets/img/web/sin-fondo/hrs-4-360.webp 360w, assets/img/web/sin-fondo/hrs-4.webp 620w" sizes="(max-width: 639px) 50vw, 40vw" alt="Serie MTC-I" loading="lazy"></div><h3>Serie MTC-I</h3></a><a class="card card--open card--prod" href="serie-tg.html"><div class="panel panel--white"><img class="frame__img" src="assets/img/web/sin-fondo/hrs-5.webp" width="595" height="457" srcset="assets/img/web/sin-fondo/hrs-5-360.webp 360w, assets/img/web/sin-fondo/hrs-5.webp 595w" sizes="(max-width: 639px) 50vw, 40vw" alt="Serie TG" loading="lazy"></div><h3>Serie TG</h3></a></div>
 </div></section>
 </div>
 <span id="vt-parsed" hidden></span>
@@ -146,7 +139,7 @@
 <footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--word close--band">
-      <img class="close__bg" src="assets/img/photo-f74695444.jpg" srcset="assets/img/photo-f74695444-500.jpg 500w, assets/img/photo-f74695444-960.jpg 960w, assets/img/photo-f74695444.jpg 1280w" sizes="100vw" width="1280" height="853" alt="" loading="lazy" decoding="async" data-source="stand-in" data-subject="injection moulding hall">
+      <img class="close__bg" src="assets/img/photo-f74695444.webp" srcset="assets/img/photo-f74695444-500.webp 500w, assets/img/photo-f74695444-960.webp 960w, assets/img/photo-f74695444.webp 1280w" sizes="100vw" width="1280" height="853" alt="" loading="lazy" decoding="async" data-source="stand-in" data-subject="injection moulding hall">
       <div class="close__in">
         <h2 id="close-h">Presupuesto para su línea de inyección</h2><p class="t-lead">Respuesta y envío de recambios en 12 a 24 horas.</p>
         <div class="btn-row"><a class="btn btn--primary" href="contacto.html">Pedir presupuesto<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="tel:+34627967729">Llamar al (+34) 627 96 77 29</a></div>
@@ -155,7 +148,7 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="index.html"><img src="assets/img/logo-320.png" alt="System Plast" width="320" height="139" loading="lazy"></a>
+          <a class="nav__logo" href="index.html"><img src="assets/img/logo-320.webp" alt="System Plast" width="320" height="139" loading="lazy"></a>
           <p class="footer__lede">Componentes y recambios para la inyección de plástico.</p>
         </div>
         <div class="span-3 footer__col"><h3>Productos</h3><ul><li><a href="hrs-controladores.html">HRS Controladores</a></li><li><a href="resistencias-electricas.html">Resistencias eléctricas</a></li><li><a href="eoat-accesorio-robotica.html">EOAT accesorio robótica</a></li><li><a href="estanterias-moldes.html">Estanterías moldes</a></li></ul></div>

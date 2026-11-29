@@ -65,7 +65,9 @@ class Pagina(unittest.TestCase):
         self.assertIn('<script type="module" src="assets/js/catalogo3d.js">', html)
         self.assertTrue(os.path.isfile(os.path.join(ROOT, "assets/js/catalogo3d.js")))
         self.assertTrue(os.path.isfile(os.path.join(ROOT, data["maquina"]["poster"])), "falta el póster")
-        self.assertIn(f'src="{data["maquina"]["poster"]}"', html)
+        poster = data["maquina"]["poster"]
+        webp = poster[:-4] + ".webp"
+        self.assertIn(f'src="{webp if os.path.isfile(os.path.join(ROOT, webp)) else poster}"', html)
 
     def test_lista_accesible_con_un_boton_por_accesorio(self):
         html, data = page_data()

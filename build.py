@@ -6,7 +6,7 @@ Diseño: sistema de la skill taste-skill (assets/system.css, motion, layout) con
 del logo (verde #037c75, azul marino #16191b). La portada lleva un vídeo de licencia libre
 (Pexels) detrás del titular: assets/video/maquina-*.mp4.
 """
-import os, html, json
+import os, html, json, re
 from urllib.parse import quote
 
 OUT = os.path.dirname(os.path.abspath(__file__))
@@ -229,7 +229,28 @@ def page_url(name):
     return BASE_URL if name == "index.html" else BASE_URL + name
 
 
+def webp(path):
+    """La versión .webp de una imagen si tools/webp.py la generó (y ahorra); si no, la original."""
+    alt = os.path.splitext(path)[0] + ".webp"
+    return alt if path.startswith("assets/") and os.path.isfile(os.path.join(OUT, alt)) else path
+
+
+_IMG_ATTR = re.compile(r'(\s(?:src|srcset|poster|data-src|data-poster)=")([^"]*)(")')
+_IMG_PATH = re.compile(r'assets/[\w/.-]+\.(?:jpg|jpeg|png)')
+_PRELOAD = re.compile(r'(<link rel="preload" as="image" href=")([^"]+)(")')
+
+
+def use_webp(html_text):
+    """Cambia a WebP las imágenes de los atributos de imagen. Los <script> (JSON-LD, datos) y og:image no se tocan."""
+    parts = re.split(r"(<script[\s\S]*?</script>)", html_text)
+    fix = lambda m: m.group(1) + _IMG_PATH.sub(lambda p: webp(p.group(0)), m.group(2)) + m.group(3)
+    for i in range(0, len(parts), 2):
+        parts[i] = _PRELOAD.sub(fix, _IMG_ATTR.sub(fix, parts[i]))
+    return "".join(parts)
+
+
 def write(name, body):
+    body = use_webp(body)
     if name != "404.html":
         PAGES.append(name)
     url = page_url(name)
@@ -273,6 +294,34 @@ def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
 
 
+# Una sola hoja (antes seis y Google Fonts, todas bloqueando el primer pintado en móvil). El orden es el de
+# las antiguas <link>; las fuentes IBM Plex se sirven desde el propio dominio (subconjunto latino).
+CSS_PARTS = ["assets/system.css", "assets/ui/cards.css", "assets/motion/motion.css", "assets/layout/layout.css",
+             "assets/css/site.css", "assets/css/decor.css"]
+FONT_FACES = """@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 700;font-stretch:85% 100%;font-display:swap;src:url(../fonts/ibm-plex-sans-var-latin.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-mono-400-latin.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/ibm-plex-mono-500-latin.woff2) format("woff2")}
+"""
+
+
+def build_css():
+    import hashlib
+    import re
+    out = [FONT_FACES]
+    for part in CSS_PARTS:
+        css = open(os.path.join(OUT, part), encoding="utf-8").read()
+        css = re.sub(r"/\*[\s\S]*?\*/", "", css)                     # comentarios
+        css = "\n".join(line.strip() for line in css.splitlines() if line.strip())
+        out.append(f"/* {part} */\n{css}\n")
+    css = "".join(out)
+    with open(os.path.join(OUT, "assets", "css", "bundle.css"), "w", encoding="utf-8") as fh:
+        fh.write(css)
+    return f"assets/css/bundle.css?v={hashlib.sha1(css.encode()).hexdigest()[:10]}"
+
+
+CSS_BUNDLE = build_css()
+
+
 def head(title, desc, extra="", pre=""):
     # pre: lo que debe ir antes de cualquier módulo (un importmap)
     return f'''<!doctype html>
@@ -295,13 +344,8 @@ def head(title, desc, extra="", pre=""):
 <meta name="theme-color" content="#f2f3f3">
 <meta name="site-kind" content="tech">
 <meta name="page-type" content="product">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{CSS_BUNDLE}">
 <style>
 :root {{
   --p-bg: #f2f3f3; --p-surface: #e5e7e7; --p-ink: #16191b; --p-muted: #596164;
@@ -317,8 +361,6 @@ def head(title, desc, extra="", pre=""):
   --ly-scale: 0.98;
 }}
 </style>
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/decor.css">
 <script type="module" src="assets/js/entrance.js"></script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 {VT_HEAD}
@@ -546,6 +588,8 @@ write("index.html", head("System Plast: componentes para inyectoras de plástico
      moments: picture-develops en #eoat (la franja de resistencias pasó a fondo claro el 29/11/2026 a petición del cliente) -->
 <main id="top">
   <section class="hero hero--photo" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
+    <!-- En móvil el titular va bajo el vídeo y es el elemento LCP: se muestra al instante, sin la entrada por palabras -->
+    <script>if(matchMedia('(max-width: 767px)').matches)document.currentScript.parentElement.dataset.enter='off'</script>
     <!-- VÍDEO: Pexels 32386599 (licencia Pexels, uso libre). Se cambia aquí por el vídeo propio del cliente. -->
     <video class="hero__bg" autoplay muted loop playsinline preload="metadata" poster="assets/video/maquina-poster.jpg" aria-hidden="true" style="--ly-pos: 70% 50%; --ly-pos-phone: 70% 50%" data-source="stand-in" data-subject="vacuum gripper on an automated line">
       <source src="assets/video/maquina-640.mp4" type="video/mp4" media="(max-width: 639px)">
@@ -921,13 +965,13 @@ def cat3d_variant(v):
         f, cat = FICHAS[v["ficha"]], CAT_BY_PRODUCT[v["ficha"]]
         out.update(url=f"{v['ficha']}.html", enlace="Ver la ficha", texto=f["subtitle"],
                    presupuesto=contact_url(f["title"], cat["name"]), nombre_ficha=f["title"],
-                   foto=img_src((f["images"] or [CARD_IMG[v["ficha"]]])[0]))
+                   foto=webp(img_src((f["images"] or [CARD_IMG[v["ficha"]]])[0])))
         if v["ficha"] in PRODUCT3D:
             out["ver3d"] = f"{v['ficha']}.html#ver-3d"
     else:
         c = CAT_BY_SLUG[v["categoria"]]
         out.update(url=f"{c['slug']}.html", enlace="Ver la categoría", texto=CAT_LINE[c["slug"]],
-                   presupuesto=contact_url(c["name"], c["name"]), nombre_ficha=c["name"], foto=img_src(CAT_IMG[c["slug"]]))
+                   presupuesto=contact_url(c["name"], c["name"]), nombre_ficha=c["name"], foto=webp(img_src(CAT_IMG[c["slug"]])))
         if c["slug"] in PRODUCT3D:
             out["ver3d"] = f"{c['slug']}.html#ver-3d"
     return out

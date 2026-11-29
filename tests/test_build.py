@@ -28,14 +28,14 @@ class Base(unittest.TestCase):
 
 class FotosRecortadas(Base):
     def test_tarjeta_usa_foto_sin_fondo(self):
-        self.has('src="assets/img/web/sin-fondo/eoat-3.jpg"', page("eoat-accesorio-robotica.html"))
+        self.has('src="assets/img/web/sin-fondo/eoat-3.webp"', page("eoat-accesorio-robotica.html"))
 
     def test_galeria_ficha_usa_foto_sin_fondo(self):
-        self.has('src="assets/img/web/sin-fondo/p/serie-mtc-b-1.jpg"', page("serie-mtc-b.html"))
+        self.has('src="assets/img/web/sin-fondo/p/serie-mtc-b-1.webp"', page("serie-mtc-b.html"))
 
     def test_sin_recorte_usa_original(self):
         html = page("index.html")
-        self.has('src="assets/img/logo-320.png"', html)
+        self.has('src="assets/img/logo-320.webp"', html)
         self.lacks("sin-fondo/logo", html)
 
 

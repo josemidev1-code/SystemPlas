@@ -25,7 +25,17 @@ def glb(path):
     return json.loads(b[20:20+n]), b[28+n:]
 
 def image_size(data):
-    # PNG o JPEG medidos desde su cabecera, sin dependencias externas.
+    # PNG, JPEG o WebP medidos desde su cabecera, sin dependencias externas.
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        kind = data[12:16]
+        if kind == b"VP8 ":
+            w, h = struct.unpack_from("<HH", data, 26)
+            return w & 0x3FFF, h & 0x3FFF
+        if kind == b"VP8L":
+            b = int.from_bytes(data[21:25], "little")
+            return (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+        if kind == b"VP8X":
+            return int.from_bytes(data[24:27], "little") + 1, int.from_bytes(data[27:30], "little") + 1
     if data.startswith(b"\x89PNG\r\n\x1a\n"):
         return struct.unpack_from(">II", data, 16)
     if data.startswith(b"\xff\xd8"):

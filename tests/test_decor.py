@@ -11,7 +11,9 @@ class Enlaces(Base):
         for f in glob.glob(os.path.join(ROOT, "*.html")):
             with open(f, encoding="utf-8") as fh:
                 html = fh.read()
-            self.has('href="assets/css/decor.css"', html)
+            self.has('href="assets/css/bundle.css?v=', html)
+        with open(os.path.join(ROOT, "assets/css/bundle.css"), encoding="utf-8") as fh:
+            self.has("/* assets/css/decor.css */", fh.read())
             self.has('src="assets/js/entrance.js"', html)
 
 
