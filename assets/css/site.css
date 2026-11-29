@@ -795,3 +795,75 @@ footer.closing { padding-top: 0; }
   .product3d__stage { height: clamp(220px, 48dvh, 440px); }
   .product3d__tools button { width: 100%; min-height: 44px; }
 }
+
+/* ===================================================================================================
+   Pulido estético (29/11/2026). Mismos colores, tipografía y emblemas; más producto real y mejor ritmo.
+   Va al final a propósito: sustituye a las capas anteriores de #catalogo y .svc sin tocarlas.
+   =================================================================================================== */
+
+/* Tarjetas de la portada: foto real del producto sobre blanco, emblema como sello y texto alineado a la izquierda. */
+#catalogo .cat-row { align-items: stretch; }
+#catalogo .cat-card {
+  padding: 0; align-items: stretch; text-align: left; gap: 0;
+  background: #fff; border: 1px solid #e3e6e6; border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: 0 1px 2px rgb(22 25 27 / .04);
+  transition: border-color .25s ease, box-shadow .35s cubic-bezier(.16, 1, .3, 1), translate .35s cubic-bezier(.16, 1, .3, 1);
+}
+.cat-card__media { position: relative; display: block; aspect-ratio: 5 / 4; background: #fff; border-bottom: 1px solid #eceeee; overflow: hidden; }
+.cat-card__media > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; padding: 14% 12% 8%; transition: scale .6s cubic-bezier(.16, 1, .3, 1); }
+#catalogo .cat-card .cat-card__emb {
+  position: absolute; left: 12px; top: 12px; width: 52px; height: 52px; padding: 5px;
+  border-radius: var(--r-md); background: color-mix(in oklab, var(--p-accent, #037c75) 9%, #fff);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p-accent, #037c75) 16%, #fff);
+}
+.cat-card__emb .emb__floor { display: none; }
+#catalogo .cat-card__body { align-items: flex-start; padding: var(--s-5) var(--s-5) var(--s-5); gap: var(--s-2); flex: 1; }
+#catalogo .cat-card__body p { max-width: none; color: color-mix(in oklab, var(--p-ink, #16191b) 72%, #fff); }
+#catalogo .cat-card__body .more { margin-top: auto; padding-top: var(--s-3); color: var(--p-accent, #037c75); font-weight: 500; }
+@media (hover: hover) and (pointer: fine) {
+  #catalogo .cat-card:hover { translate: 0 -3px; border-color: color-mix(in oklab, var(--p-accent, #037c75) 35%, #e3e6e6); box-shadow: 0 2px 4px rgb(22 25 27 / .05), 0 18px 40px -12px rgb(22 25 27 / .18); }
+  #catalogo .cat-card:hover .cat-card__media > img { scale: 1.05; }
+  #catalogo .cat-card:hover .cat-card__emb { transform: none; }
+}
+#catalogo .cat-card:focus-visible { outline: 2px solid var(--p-accent, #037c75); outline-offset: 3px; }
+@media (min-width: 1280px) { #catalogo .cat-card .cat-card__emb { width: 60px; height: 60px; left: 14px; top: 14px; } }
+@media (max-width: 639px) {
+  #catalogo .cat-card .cat-card__emb { width: 40px; height: 40px; left: 8px; top: 8px; padding: 3px; }
+  .cat-card__media > img { padding: 18% 10% 6%; }
+  #catalogo .cat-card__body { padding: 12px 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { #catalogo .cat-card, .cat-card__media > img { transition: none; } #catalogo .cat-card:hover { translate: none; } }
+
+/* Ritmo: las secciones ya no ocupan una pantalla entera con poco contenido; separación constante entre bloques. */
+@media (min-width: 640px) {
+  main > section.section:not(.hero), main > #catalogo.section, main > #resistencias.section, main > #eoat.section,
+  main > #empresa.section, main > #eoat-video.section, main > #servicio.section {
+    min-height: 0; height: auto; justify-content: flex-start;
+    padding-block: clamp(72px, 7.5vw, 112px);
+  }
+  main > #catalogo.section { padding-top: clamp(56px, 5.5vw, 88px); }
+}
+
+/* Servicios: el emblema sobre una placa del verde de marca muy suave, como en las tarjetas de gama. */
+.svc__item { border: 1px solid #e3e6e6; box-shadow: 0 1px 2px rgb(22 25 27 / .04); }
+.svc__badge {
+  width: 96px; height: 96px; padding: 12px; border-radius: 50%;
+  background: color-mix(in oklab, var(--p-accent, #037c75) 9%, #fff);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p-accent, #037c75) 16%, #fff);
+}
+.svc__badge .emb__floor { display: none; }
+.svc__item p { color: color-mix(in oklab, var(--p-ink, #16191b) 72%, #fff); }
+@media (max-width: 1023px) { .svc__badge { width: 80px; height: 80px; padding: 10px; } }
+@media (max-width: 639px) { .svc__badge { width: 60px; height: 60px; padding: 7px; } }
+
+/* Listas de datos (resistencias a medida, EOAT): algo más de cuerpo, legibles sin acercarse. */
+.rows--spec .rows__name, .rows--links .rows__name { font-size: 15px; }
+.rows--spec .rows__value, .rows--links .rows__value { font-size: 15px; }
+
+/* Tarjetas de catálogo (categorías, productos relacionados): mismo filo y misma respuesta que las de la portada. */
+.prod-grid .card--prod > .panel { border: 1px solid #e3e6e6; box-shadow: 0 1px 2px rgb(22 25 27 / .04); transition: border-color .25s ease, box-shadow .35s cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .prod-grid .card--prod:hover > .panel { border-color: color-mix(in oklab, var(--p-accent, #037c75) 35%, #e3e6e6); box-shadow: 0 2px 4px rgb(22 25 27 / .05), 0 18px 40px -12px rgb(22 25 27 / .18); }
+  .prod-grid .card--prod:hover > h3 { color: var(--p-accent, #037c75); }
+}
+.prod-grid .card--prod > h3 { transition: color .2s ease; }

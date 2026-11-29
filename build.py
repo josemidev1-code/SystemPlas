@@ -466,9 +466,12 @@ HOME_EXTRA = '''<script>document.documentElement.classList.add('mo-js');setTimeo
 def row_link(name, value, href):
     return f'<li><a class="rows__link" href="{href}"><span class="rows__name">{E(name)}</span><span class="rows__value">{E(value)}</span></a></li>'
 
-home_cards = "".join(f'''<a class="card card--open card--prod cat-card span-3" href="{c["slug"]}.html">
-          <span class="cat-card__emb">{badge(CAT_KEY[c["slug"]])}</span>
-          <div class="cat-card__body"><h3>{E(c["name"])}</h3><p>{E(CAT_LINE[c["slug"]])}</p><span class="more">Ver productos{ARROW}</span></div>
+# Tarjetas de la portada (29/11/2026): la foto real de la gama manda (el comprador reconoce su pieza) y el
+# emblema queda como sello de la familia en la esquina.
+HOME_IMG = {**CAT_IMG, "resistencias-electricas": "res-8.png"}  # el grupo de anillos cerámicos dice «familia» mejor que una sola banda
+home_cards = "".join(f'''<a class="card card--open cat-card span-3" href="{c["slug"]}.html">
+          <span class="cat-card__media"><img src="{img_src(HOME_IMG[c["slug"]])}" {wh(img_src(HOME_IMG[c["slug"]]))} alt="" loading="lazy" decoding="async"><span class="cat-card__emb">{badge(CAT_KEY[c["slug"]])}</span></span>
+          <span class="cat-card__body"><h3>{E(c["name"])}</h3><p>{E(CAT_LINE[c["slug"]])}</p><span class="more">Ver {len(c["items"])} productos{ARROW}</span></span>
         </a>''' for n, c in enumerate(CATS))
 
 HOME_LOGOS = "".join(f'<img src="assets/img/industria-{i}.png" alt="{n}" width="300" height="300" loading="lazy">' for i, n in
