@@ -41,9 +41,6 @@
 <script>(()=>{const n=window.navigation;if(!n||!('onpagereveal' in window))return;const l=document.createElement('link');l.rel='expect';l.href='#vt-parsed';l.setAttribute('blocking','render');document.head.append(l);const P=s=>s.replace(/\/index\.html$/,'/');const same=(a,b)=>{try{const x=new URL(a,location.href),y=new URL(b,location.href);return x.origin===y.origin&&P(x.pathname)===P(y.pathname)}catch(e){return false}};addEventListener('pagereveal',e=>{const vt=e.viewTransition,f=n.activation&&n.activation.from;if(vt){vt.ready.catch(()=>{});vt.updateCallbackDone.catch(()=>{});vt.finished.catch(()=>{})}if(!vt||!f||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let el=null;for(const a of document.querySelectorAll('a.card[href]'))if(same(a.href,f.url)){el=a.querySelector('.frame__img,img');break}el=el||document.querySelector('[data-gallery-main]');if(!el)return;const r=el.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>innerHeight)return;el.style.viewTransitionName='product-photo';document.documentElement.dataset.vtArrive='1';const c=()=>{el.style.viewTransitionName='';delete document.documentElement.dataset.vtArrive};vt.finished.then(c,c)})})()</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="preload" as="image" href="assets/video/maquina-poster.webp" fetchpriority="high">
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://josemidev1-code.github.io/SystemPlas/#empresa", "name": "System Plast", "url": "https://josemidev1-code.github.io/SystemPlas/", "logo": "https://josemidev1-code.github.io/SystemPlas/assets/img/logo-320.png", "image": "https://josemidev1-code.github.io/SystemPlas/share.jpg", "description": "Controladores de canal caliente, resistencias eléctricas a medida, EOAT y estanterías para moldes de inyección de plástico.", "telephone": "+34627967729", "email": "info@systemplas.com", "address": {"@type": "PostalAddress", "streetAddress": "Pol. Ind. Riodil, 1", "postalCode": "03110", "addressLocality": "Mutxamel", "addressRegion": "Alicante", "addressCountry": "ES"}, "sameAs": ["https://www.linkedin.com/company/system-plas/"]}</script>
 </head>
 <body>
@@ -92,7 +89,7 @@
      deal: hero photo con vídeo de fondo (el cliente pide un vídeo de máquinas detrás, como Botbox; sustituye al hero product repartido),
      nav nav-cards, close close-word, footer footer-columns, rhythm dark-band, buttons solid, mark: logo del cliente
      palette: colores del logo (start.mjs brand), type plex, radius sharp
-     moments: picture-develops en #eoat (la franja de resistencias pasó a fondo claro el 29/11/2026 a petición del cliente) -->
+     moments: ninguno (el cliente quitó el 30/11/2026 las franjas de resistencias a medida, garras EOAT y vídeos EOAT) -->
 <main id="top">
   <section class="hero hero--photo" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
     <!-- En móvil el titular va bajo el vídeo y es el elemento LCP: se muestra al instante, sin la entrada por palabras -->
@@ -170,46 +167,6 @@
   </section>
 
 
-  <section class="section ground-surface" id="resistencias" style="--hm: 2" aria-labelledby="res-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5 stack-6">
-        <div class="section-head">
-          <h2 id="res-h">Resistencias fabricadas a su medida</h2>
-          <p>Fabricamos resistencias de mica, cerámica, cobre y aluminio para husillos, boquillas y moldes. Indíquenos estos cinco datos y le preparamos el presupuesto.</p>
-        </div>
-        <ul class="rows rows--spec"><li><span class="rows__name">Dimensiones</span><span class="rows__value">Diámetro, ancho, alto</span></li><li><span class="rows__name">Tensión</span><span class="rows__value">Voltios de su máquina</span></li><li><span class="rows__name">Potencia</span><span class="rows__value">En vatios</span></li><li><span class="rows__name">Perforaciones</span><span class="rows__value">Posición y diámetro</span></li><li><span class="rows__name">Conexión</span><span class="rows__value">Cable, borna o terminal</span></li></ul>
-        <div class="btn-row res-cta"><a class="btn btn--primary" href="contacto.html?producto=Resistencia%20a%20medida&cat=Resistencias%20el%C3%A9ctricas">Pedir presupuesto a medida<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="link" href="resistencias-electricas.html">Ver resistencias</a></div>
-      </div>
-      <div class="span-6 start-7 res-wall"><a href="resistencia-en-acero-inoxidable-de-mica.html"><img src="assets/img/web/sin-fondo/res-1.webp" width="700" height="534" alt="Resistencia de mica en acero inoxidable" loading="lazy" data-source="client" data-subject="product"></a><a href="resistencia-en-cobre-puro.html"><img src="assets/img/web/sin-fondo/res-3.webp" width="700" height="534" alt="Resistencia en cobre puro" loading="lazy" data-source="client" data-subject="product"></a><a href="nano-infrarrojo-calentador-de-bajo-consumo.html"><img src="assets/img/web/sin-fondo/res-5.webp" width="700" height="534" alt="Nano-infrarrojo de bajo consumo" loading="lazy" data-source="client" data-subject="product"></a><a href="anillo-calefactor-ceramico.html"><img src="assets/img/web/sin-fondo/res-8.webp" width="700" height="534" alt="Anillo calefactor cerámico" loading="lazy" data-source="client" data-subject="product"></a></div>
-    </div>
-  </section>
-
-  <section class="section" id="eoat" style="--hm: 2" aria-labelledby="eoat-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5 stack-6">
-        <div class="section-head">
-          <h2 id="eoat-h">Garras EOAT para robots de extracción</h2>
-          <p>Combinamos pinzas, ventosas y perfilería para montar la garra de cada pieza y de cada robot.</p>
-        </div>
-        <ul class="rows rows--links"><li><a class="rows__link" href="cambiadores-rapidos-de-herramientas-quick-changers.html"><span class="rows__name">Cambiadores rápidos</span><span class="rows__value">Carga máxima 15 kg</span></a></li><li><a class="rows__link" href="pinzas-de-bebedero-sprue-grippers.html"><span class="rows__name">Pinzas de bebedero</span><span class="rows__value">Extracción de coladas</span></a></li><li><a class="rows__link" href="ventosas-de-vacio.html"><span class="rows__name">Ventosas de vacío</span><span class="rows__value">Silicona, NBR, poliuretano</span></a></li><li><a class="rows__link" href="pinzas-neumaticas-paralelas-y-angulares.html"><span class="rows__name">Pinzas neumáticas</span><span class="rows__value">Dos o tres dedos</span></a></li></ul>
-        <a class="link" href="eoat-accesorio-robotica.html">Ver la gama EOAT</a>
-      </div>
-      <a class="frame frame--photo span-6 start-7 eoat-photo" data-moment="picture-develops" data-moment-opts='{"look": "film"}' href="eoat-accesorio-robotica.html" aria-label="Componentes EOAT">
-        <img class="frame__img" src="assets/img/eoat-garra-1.webp" srcset="assets/img/eoat-garra-1-700.webp 700w, assets/img/eoat-garra-1.webp 1112w" sizes="(max-width: 1023px) 100vw, 50vw" width="1112" height="1200" alt="Garra EOAT con pinzas y ventosas montada sobre perfiles de aluminio" loading="lazy" data-source="client" data-subject="EOAT gripper">
-      </a>
-    </div>
-  </section>
-
-  <section class="section reels-sec" id="eoat-video" aria-labelledby="eoatv-h">
-    <div class="wrap">
-      <div class="section-head section-head--center">
-        <h2 id="eoatv-h">Garras EOAT en acción</h2>
-        <p>Montajes reales de pinzas, ventosas y utillajes para robots de extracción.</p>
-      </div>
-      <div class="reels" data-reels><figure class="reel"><video muted loop playsinline preload="none" data-poster="assets/video/eoat-3-poster.webp" aria-label="Pinza neumática recogiendo una pieza"><source src="assets/video/eoat-3.mp4" type="video/mp4"></video><button class="reel__btn reel-pause" type="button" aria-label="Reproducir: Pinza neumática recogiendo una pieza" aria-pressed="true" data-reel-btn data-pause></button></figure><figure class="reel"><video muted loop playsinline preload="none" data-poster="assets/video/eoat-2-poster.webp" aria-label="Garra con ventosas de vacío"><source src="assets/video/eoat-2.mp4" type="video/mp4"></video><button class="reel__btn reel-pause" type="button" aria-label="Reproducir: Garra con ventosas de vacío" aria-pressed="true" data-reel-btn data-pause></button></figure><figure class="reel"><video muted loop playsinline preload="none" data-poster="assets/video/eoat-5-poster.webp" aria-label="Utillaje con muelles y ventosas"><source src="assets/video/eoat-5.mp4" type="video/mp4"></video><button class="reel__btn reel-pause" type="button" aria-label="Reproducir: Utillaje con muelles y ventosas" aria-pressed="true" data-reel-btn data-pause></button></figure><figure class="reel"><video muted loop playsinline preload="none" data-poster="assets/video/eoat-4-poster.webp" aria-label="Utillaje con cableado neumático"><source src="assets/video/eoat-4.mp4" type="video/mp4"></video><button class="reel__btn reel-pause" type="button" aria-label="Reproducir: Utillaje con cableado neumático" aria-pressed="true" data-reel-btn data-pause></button></figure><figure class="reel"><video muted loop playsinline preload="none" data-poster="assets/video/eoat-1-poster.webp" aria-label="Robot de extracción en movimiento"><source src="assets/video/eoat-1.mp4" type="video/mp4"></video><button class="reel__btn reel-pause" type="button" aria-label="Reproducir: Robot de extracción en movimiento" aria-pressed="true" data-reel-btn data-pause></button></figure></div>
-    </div>
-  </section>
-
   <section class="section ground-surface" id="servicio" aria-labelledby="servicio-h">
     <div class="wrap">
       <div class="section-head section-head--center">
@@ -284,6 +241,5 @@
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/js/site.js"></script>
 <script type="module" src="assets/js/home-motion.js"></script>
-<script type="module" src="assets/js/reels.js"></script>
 </body>
 </html>

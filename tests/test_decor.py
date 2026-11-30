@@ -34,21 +34,24 @@ class Cabeceras(Base):
 
 
 class Momentos(Base):
-    def test_robot_se_revela(self):
-        self.has('eoat-photo" data-moment="picture-develops"', page("index.html"))
-
     def test_empresa_se_revela(self):
         self.has('about-photo" data-moment="picture-develops"', page("quienes-somos.html"))
 
     def test_portada_dos_momentos_como_maximo(self):
         self.assertLessEqual(page("index.html").count("data-moment="), 2)
 
-    def test_resistencias_en_fondo_claro_con_presupuesto(self):
-        # el cliente (2026-11-29): la franja negra desentonaba; pasa a fondo claro, sin animación y con CTA directo
+    def test_portada_sin_resistencias_ni_eoat(self):
+        # el cliente (2026-11-30): fuera de la portada las resistencias a medida, las garras EOAT y sus vídeos
         html = page("index.html")
-        self.has('class="section ground-surface" id="resistencias"', html)
-        self.lacks("line-carries-colour", html)
-        self.has('href="contacto.html?producto=Resistencia%20a%20medida&amp;cat=', html.replace("&cat=", "&amp;cat="))
+        for sec in ('id="resistencias"', 'id="eoat"', 'id="eoat-video"', "reels.js", "data-moment="):
+            self.lacks(sec, html)
+        self.has('href="resistencias-electricas.html"', html)
+        self.has('href="eoat-accesorio-robotica.html"', html)
+
+    def test_productos_empieza_por_la_maquina(self):
+        # el cliente (2026-11-30): la máquina interactiva al principio del catálogo, antes de las familias
+        html = page("productos.html")
+        self.assertLess(html.index("machine-teaser"), html.index("cat-jump"))
 
     def test_portada_sin_seccion_de_controladores(self):
         # el cliente (2026-11-21): la sección de controladores sobra en la portada; su tarjeta y su página siguen

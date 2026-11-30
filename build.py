@@ -518,9 +518,6 @@ def card(title, img, href, line=None):
 # ---------------------------------------------------------------------------
 HOME_EXTRA = '''<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="preload" as="image" href="assets/video/maquina-poster.jpg" fetchpriority="high">
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 '''
 
 def row_link(name, value, href):
@@ -565,29 +562,13 @@ HOME_NEWS = "".join(f'''<a class="news-card2" href="{u}" target="_blank" rel="no
           <span class="news-card2__body"><span class="t-label">{E(src)}</span><h3>{E(t)}</h3><span class="more">Leer la noticia{ARROW}</span></span>
         </a>''' for i, t, src, u in NEWS)
 
-RES_QUOTE = contact_url("Resistencia a medida", "Resistencias eléctricas")
-res_rows = "".join(f'<li><span class="rows__name">{k}</span><span class="rows__value">{v}</span></li>' for k, v in [
-    ("Dimensiones", "Diámetro, ancho, alto"), ("Tensión", "Voltios de su máquina"), ("Potencia", "En vatios"),
-    ("Perforaciones", "Posición y diámetro"), ("Conexión", "Cable, borna o terminal")])
-res_tiles = "".join(f'<a href="{s}.html"><img src="{img_src(i)}" width="700" height="534" alt="{E(n)}" loading="lazy" data-source="client" data-subject="product"></a>' for n, i, s in [
-    ("Resistencia de mica en acero inoxidable", "res-1.png", "resistencia-en-acero-inoxidable-de-mica"),
-    ("Resistencia en cobre puro", "res-3.png", "resistencia-en-cobre-puro"),
-    ("Nano-infrarrojo de bajo consumo", "res-5.png", "nano-infrarrojo-calentador-de-bajo-consumo"),
-    ("Anillo calefactor cerámico", "res-8.png", "anillo-calefactor-ceramico")])
-
-eoat_rows = "".join(row_link(n, v, f"{s}.html") for n, v, s in [
-    ("Cambiadores rápidos", "Carga máxima 15 kg", "cambiadores-rapidos-de-herramientas-quick-changers"),
-    ("Pinzas de bebedero", "Extracción de coladas", "pinzas-de-bebedero-sprue-grippers"),
-    ("Ventosas de vacío", "Silicona, NBR, poliuretano", "ventosas-de-vacio"),
-    ("Pinzas neumáticas", "Dos o tres dedos", "pinzas-neumaticas-paralelas-y-angulares")])
-
 write("index.html", head("System Plast: componentes para inyectoras de plástico",
                          "Controladores de canal caliente, resistencias a medida y garras EOAT para moldeo por inyección, con recambios en 12 a 24 horas desde Mutxamel.",
                          HOME_EXTRA + ld(LOCAL_BUSINESS)) + nav() + f'''<!-- type: product (hardware, site-kind tech)
      deal: hero photo con vídeo de fondo (el cliente pide un vídeo de máquinas detrás, como Botbox; sustituye al hero product repartido),
      nav nav-cards, close close-word, footer footer-columns, rhythm dark-band, buttons solid, mark: logo del cliente
      palette: colores del logo (start.mjs brand), type plex, radius sharp
-     moments: picture-develops en #eoat (la franja de resistencias pasó a fondo claro el 29/11/2026 a petición del cliente) -->
+     moments: ninguno (el cliente quitó el 30/11/2026 las franjas de resistencias a medida, garras EOAT y vídeos EOAT) -->
 <main id="top">
   <section class="hero hero--photo" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
     <!-- En móvil el titular va bajo el vídeo y es el elemento LCP: se muestra al instante, sin la entrada por palabras -->
@@ -637,46 +618,6 @@ write("index.html", head("System Plast: componentes para inyectoras de plástico
   </section>
 
 
-  <section class="section ground-surface" id="resistencias" style="--hm: 2" aria-labelledby="res-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5 stack-6">
-        <div class="section-head">
-          <h2 id="res-h">Resistencias fabricadas a su medida</h2>
-          <p>Fabricamos resistencias de mica, cerámica, cobre y aluminio para husillos, boquillas y moldes. Indíquenos estos cinco datos y le preparamos el presupuesto.</p>
-        </div>
-        <ul class="rows rows--spec">{res_rows}</ul>
-        <div class="btn-row res-cta"><a class="btn btn--primary" href="{RES_QUOTE}">Pedir presupuesto a medida{ARROW}</a><a class="link" href="resistencias-electricas.html">Ver resistencias</a></div>
-      </div>
-      <div class="span-6 start-7 res-wall">{res_tiles}</div>
-    </div>
-  </section>
-
-  <section class="section" id="eoat" style="--hm: 2" aria-labelledby="eoat-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5 stack-6">
-        <div class="section-head">
-          <h2 id="eoat-h">Garras EOAT para robots de extracción</h2>
-          <p>Combinamos pinzas, ventosas y perfilería para montar la garra de cada pieza y de cada robot.</p>
-        </div>
-        <ul class="rows rows--links">{eoat_rows}</ul>
-        <a class="link" href="eoat-accesorio-robotica.html">Ver la gama EOAT</a>
-      </div>
-      <a class="frame frame--photo span-6 start-7 eoat-photo" data-moment="picture-develops" data-moment-opts='{{"look": "film"}}' href="eoat-accesorio-robotica.html" aria-label="Componentes EOAT">
-        <img class="frame__img" src="assets/img/eoat-garra-1.jpg" srcset="assets/img/eoat-garra-1-700.jpg 700w, assets/img/eoat-garra-1.jpg 1112w" sizes="(max-width: 1023px) 100vw, 50vw" width="1112" height="1200" alt="Garra EOAT con pinzas y ventosas montada sobre perfiles de aluminio" loading="lazy" data-source="client" data-subject="EOAT gripper">
-      </a>
-    </div>
-  </section>
-
-  <section class="section reels-sec" id="eoat-video" aria-labelledby="eoatv-h">
-    <div class="wrap">
-      <div class="section-head section-head--center">
-        <h2 id="eoatv-h">Garras EOAT en acción</h2>
-        <p>Montajes reales de pinzas, ventosas y utillajes para robots de extracción.</p>
-      </div>
-      {reels_html()}
-    </div>
-  </section>
-
   <section class="section ground-surface" id="servicio" aria-labelledby="servicio-h">
     <div class="wrap">
       <div class="section-head section-head--center">
@@ -704,7 +645,7 @@ write("index.html", head("System Plast: componentes para inyectoras de plástico
   </section>
 <span id="vt-parsed" hidden></span>
 </main>
-''' + footer(scripts='<script type="module" src="assets/js/site.js"></script>\n<script type="module" src="assets/js/home-motion.js"></script>\n' + REELS_JS))
+''' + footer(scripts='<script type="module" src="assets/js/site.js"></script>\n<script type="module" src="assets/js/home-motion.js"></script>\n'))
 
 SITE_JS = '<script type="module" src="assets/js/site.js"></script>\n'
 
@@ -943,8 +884,8 @@ fam_html = "".join(f'''<section class="pg-section cat-family" id="{CAT_KEY[c["sl
 </div></section>
 ''' for c in CATS)
 body = page_head("Catálogo de accesorios para inyección", f"Controladores de canal caliente, resistencias eléctricas, accesorios EOAT para robots y estanterías para moldes: {N_PRODUCTS} productos con foto, ficha y presupuesto directo.", [("Productos", None)], photo=("assets/img/eoat-garra-2.jpg", "Garra EOAT con ventosas de vacío sobre el suelo de la nave")) + \
+    machine_teaser("maquina-h", "pg-section") + \
     f'<nav class="cat-tabs cat-jump" aria-label="Familias del catálogo"><div class="wrap">{jump}</div></nav>\n' + fam_html + \
-    machine_teaser("maquina-h", "pg-section ground-surface") + \
     band("Soluciones a medida", "Diseñamos cajas de control y resistencias que se integran en su línea de producción tal como está.", "Contar su proyecto", "contacto.html").replace("pg-band ground-surface", "pg-band", 1)
 productos_ld = ld({"@context": "https://schema.org", "@type": "ItemList", "name": "Catálogo System Plast", "numberOfItems": N_PRODUCTS,
                    "itemListElement": [{"@type": "ListItem", "position": k, "name": n, "url": page_url(f"{sl}.html")}
