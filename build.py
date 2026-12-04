@@ -41,7 +41,7 @@ YEAR = 2026
 # Dirección pública de la web. Dominio final confirmado: systemplas.com. Mientras su DNS no apunte a GitHub Pages
 # se publica en la dirección de GitHub. Para cambiar: SITE_DOMAIN = "systemplas.com" y `python3 build.py`
 # (genera CNAME, canonicals, sitemap y Open Graph). Pasos de DNS en docs/DOMINIO.md.
-SITE_DOMAIN = None
+SITE_DOMAIN = "systemplas.com"
 BASE_URL = f"https://{SITE_DOMAIN}/" if SITE_DOMAIN else "https://josemidev1-code.github.io/SystemPlas/"
 # Envío del formulario de contacto (FormSubmit, sin cuenta). El primer envío manda a MAIL un correo de activación.
 FORM_ENDPOINT = f"https://formsubmit.co/ajax/{MAIL}"

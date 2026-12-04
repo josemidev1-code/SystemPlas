@@ -1,0 +1,4 @@
+# Hostinger (Apache): página 404 propia y nada de servir la carpeta .git del despliegue
+ErrorDocument 404 /404.html
+RedirectMatch 404 /\.git
+Options -Indexes
